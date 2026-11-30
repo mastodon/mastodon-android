@@ -3,6 +3,7 @@ package org.joinmastodon.android.ui;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.view.View;
 
 import org.joinmastodon.android.ui.utils.UiUtils;
@@ -19,6 +20,7 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration{
 	private int paddingStart, paddingEnd;
 	private Predicate<RecyclerView.ViewHolder> drawDividerPredicate;
 	private boolean drawBelowLastItem;
+	private Rect tmpRect=new Rect();
 
 	public static final Predicate<RecyclerView.ViewHolder> NOT_FIRST=vh->vh.getAbsoluteAdapterPosition()>0;
 
@@ -50,7 +52,8 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration{
 			View child=parent.getChildAt(i);
 			int pos=parent.getChildAdapterPosition(child);
 			if((drawBelowLastItem || pos<totalItems-1) && (drawDividerPredicate==null || drawDividerPredicate.test(parent.getChildViewHolder(child)))){
-				float y=Math.round(child.getY()+child.getHeight());
+				parent.getDecoratedBoundsWithMargins(child, tmpRect);
+				float y=Math.round(tmpRect.bottom+child.getTranslationY());
 				y-=(y-paint.getStrokeWidth()/2f)%1f; // Make sure the line aligns with the pixel grid
 				paint.setAlpha(Math.round(255f*child.getAlpha()));
 				c.drawLine(padLeft+child.getX(), y, child.getX()+child.getWidth()-padRight, y, paint);

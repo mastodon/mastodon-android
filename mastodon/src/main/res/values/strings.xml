@@ -1055,4 +1055,37 @@
 	<string name="share_via_other_app">Share to…</string>
 	<string name="share_collection">Share collection</string>
 	<string name="share_collection_post_text">Check out this cool collection:</string>
+	<plurals name="add_up_to_x_accounts">
+		<item quantity="one">Add up to %d account</item>
+		<item quantity="other">Add up to %d accounts</item>
+	</plurals>
+	<string name="create_collection_accounts_empty">No one in this collection yet</string>
+	<string name="create_collection_accounts_title">Who will you feature in this collection?</string>
+	<string name="create_collection_accounts_search">Search for an account to add</string>
+	<string name="collection_cant_add_must_follow">Must follow first</string>
+	<string name="collection_cant_add_must_follow_description">These accounts review all follow requests. Followers can add them to collections.</string>
+	<string name="collection_cant_add">Can’t be added</string>
+	<string name="collection_cant_add_description">These accounts may have opted out of discovery, or they might be on a server that doesn’t support collections.</string>
+	<string name="create_collection_basic_details">Basic details</string>
+	<string name="create_collection_topic_explanation">Add a hashtag that helps others understand the main topic of this collection.</string>
+	<plurals name="collection_x_of_y_accounts">
+		<item quantity="one">%1$d/%2$d account</item>
+		<item quantity="other">%1$d/%2$d accounts</item>
+	</plurals>
+	<plurals name="x_characters_limit">
+		<item quantity="one">%,d character limit</item>
+		<item quantity="other">%,d characters limit</item>
+	</plurals>
+	<string name="create_collection_name">Name</string>
+	<string name="create_collection_description">Description (optional)</string>
+	<string name="create_collection_topic">Topic (optional)</string>
+	<string name="do_create_collection">Create collection</string>
+	<string name="create_collection_visibility">Visibility</string>
+	<string name="create_collection_visibility_public">Public</string>
+	<string name="create_collection_visibility_public_description">Discoverable in search results and other areas where recommendations appear.</string>
+	<string name="create_collection_visibility_unlisted">Unlisted</string>
+	<string name="create_collection_visibility_unlisted_description">Visible to anyone with a link. Hidden from search results and recommendations.</string>
+	<string name="create_collection_content_warning">Content warning</string>
+	<string name="create_collection_sensitive">Mark as sensitive</string>
+	<string name="create_collection_sensitive_description">Hides the collection\'s description and accounts behind a content warning. The collection name will still be visible.</string>
 </resources>

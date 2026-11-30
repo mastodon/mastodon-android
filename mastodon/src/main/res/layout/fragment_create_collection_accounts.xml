@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<me.grishka.appkit.views.FragmentRootLinearLayout
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:id="@+id/appkit_loader_root"
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:background="?colorM3Surface">
+
+	<org.joinmastodon.android.ui.views.NestedRecyclerScrollView
+		android:id="@+id/scroller"
+		android:layout_width="match_parent"
+		android:layout_height="0px"
+		android:layout_weight="1"
+		android:fillViewport="true">
+
+		<org.joinmastodon.android.ui.views.TopBarsScrollAwayLinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical">
+
+			<include layout="@layout/appkit_toolbar"/>
+
+			<LinearLayout
+				android:id="@+id/search_bar"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="16dp"
+				android:orientation="vertical">
+
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:textAppearance="@style/m3_title_medium"
+					android:textColor="?colorM3OnSurface"
+					android:text="@string/create_collection_accounts_title"/>
+				
+				<Button
+					android:id="@+id/search"
+					android:layout_width="match_parent"
+					android:layout_height="56dp"
+					android:layout_marginTop="8dp"
+					android:textAppearance="@style/m3_body_large"
+					android:fontFamily="sans-serif"
+					android:textColor="?colorM3OnSurfaceVariant"
+					android:background="@drawable/bg_m3_surface3"
+					android:gravity="start|center_vertical"
+					android:drawableTint="?colorM3OnSurface"
+					android:drawableStart="@drawable/ic_phosphor_magnifying_glass_light"
+					android:drawablePadding="16dp"
+					android:paddingHorizontal="16dp"
+					android:text="@string/create_collection_accounts_search"/>
+
+			</LinearLayout>
+
+			<FrameLayout
+				android:id="@+id/appkit_loader_content"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:layout_weight="1">
+
+				<include layout="@layout/loading"
+					android:id="@+id/loading"/>
+
+				<ViewStub android:layout="?errorViewLayout"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:id="@+id/error"
+					android:visibility="gone"/>
+
+				<View
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:id="@+id/content_stub"/>
+
+			</FrameLayout>
+		</org.joinmastodon.android.ui.views.TopBarsScrollAwayLinearLayout>
+	</org.joinmastodon.android.ui.views.NestedRecyclerScrollView>
+
+	<LinearLayout
+		android:id="@+id/button_bar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:background="@drawable/bg_onboarding_panel">
+
+		<Button
+			android:id="@+id/btn_next"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="16dp"
+			android:layout_marginRight="16dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginBottom="16dp"
+			android:minWidth="145dp"
+			style="@style/Widget.Mastodon.M3.Button.Filled"
+			android:text="@string/next" />
+
+	</LinearLayout>
+
+</me.grishka.appkit.views.FragmentRootLinearLayout>

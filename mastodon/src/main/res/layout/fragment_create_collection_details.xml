@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<me.grishka.appkit.views.FragmentRootLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<ScrollView
+		android:id="@+id/scroller"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:clipChildren="false"
+			android:paddingBottom="16dp">
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="16dp"
+				android:layout_marginTop="16dp"
+				android:textAppearance="@style/m3_title_medium"
+				android:textColor="?colorM3OnSurface"
+				android:text="@string/create_collection_basic_details"/>
+
+			<org.joinmastodon.android.ui.views.FloatingHintEditTextLayout
+				android:id="@+id/name_wrap"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="4dp"
+				android:paddingBottom="12dp"
+				app:labelTextColor="@color/m3_outlined_text_field_label"
+				android:foreground="@drawable/bg_m3_outlined_text_field">
+
+				<EditText
+					android:id="@+id/name"
+					android:layout_width="match_parent"
+					android:layout_height="56dp"
+					android:layout_marginHorizontal="16dp"
+					android:layout_marginTop="8dp"
+					android:importantForAutofill="no"
+					android:padding="16dp"
+					android:background="@null"
+					android:elevation="0dp"
+					android:inputType="textCapSentences"
+					android:singleLine="true"
+					android:hint="@string/create_collection_name"/>
+
+			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
+
+			<org.joinmastodon.android.ui.views.FloatingHintEditTextLayout
+				android:id="@+id/description_wrap"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="4dp"
+				android:paddingBottom="12dp"
+				app:labelTextColor="@color/m3_outlined_text_field_label"
+				android:foreground="@drawable/bg_m3_outlined_text_field">
+
+				<EditText
+					android:id="@+id/description"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginHorizontal="16dp"
+					android:layout_marginTop="8dp"
+					android:minHeight="56dp"
+					android:importantForAutofill="no"
+					android:padding="16dp"
+					android:background="@null"
+					android:elevation="0dp"
+					android:inputType="textCapSentences|textMultiLine"
+					android:hint="@string/create_collection_description"/>
+
+			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
+
+			<org.joinmastodon.android.ui.views.FloatingHintEditTextLayout
+				android:id="@+id/topic_wrap"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="4dp"
+				android:paddingBottom="12dp"
+				app:labelTextColor="@color/m3_outlined_text_field_label"
+				android:foreground="@drawable/bg_m3_outlined_text_field">
+
+				<EditText
+					android:id="@+id/topic"
+					android:layout_width="match_parent"
+					android:layout_height="56dp"
+					android:layout_marginHorizontal="16dp"
+					android:layout_marginTop="8dp"
+					android:importantForAutofill="no"
+					android:padding="16dp"
+					android:background="@null"
+					android:elevation="0dp"
+					android:inputType="textFilter"
+					android:singleLine="true"
+					android:hint="@string/create_collection_topic"/>
+
+			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
+
+			<org.joinmastodon.android.ui.views.FloatingHintEditTextLayout
+				android:id="@+id/language_wrap"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="4dp"
+				android:paddingBottom="12dp"
+				app:labelTextColor="@color/m3_outlined_text_field_label"
+				android:foreground="@drawable/bg_m3_outlined_text_field">
+
+				<TextView
+					android:id="@+id/language"
+					android:layout_width="match_parent"
+					android:layout_height="56dp"
+					android:layout_marginHorizontal="16dp"
+					android:layout_marginTop="8dp"
+					android:importantForAutofill="no"
+					android:padding="16dp"
+					android:background="@drawable/bg_spinner"
+					android:backgroundTint="?colorM3OnSurface"
+					android:elevation="0dp"
+					android:singleLine="true"
+					android:textColorHint="?colorM3OnSurfaceVariant"
+					android:textColor="?colorM3OnSurface"
+					android:textAppearance="@style/m3_body_large"
+					android:hint="@string/language"/>
+
+			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="16dp"
+				android:layout_marginVertical="4dp"
+				android:textAppearance="@style/m3_label_large"
+				android:textColor="?colorM3OnSurface"
+				android:text="@string/create_collection_visibility"/>
+
+			<org.joinmastodon.android.ui.views.CheckableRelativeLayout
+				android:id="@+id/visibility_public"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingHorizontal="16dp"
+				android:paddingVertical="4dp"
+				android:background="?android:selectableItemBackground"
+				tools:ignore="DuplicateIds">
+
+				<ImageView
+					android:id="@+id/icon"
+					android:layout_width="40dp"
+					android:layout_height="40dp"
+					android:layout_alignParentTop="true"
+					android:layout_alignParentStart="true"
+					android:layout_marginEnd="4dp"
+					android:importantForAccessibility="no"
+					android:scaleType="center"
+					android:duplicateParentState="true"/>
+
+				<TextView
+					android:id="@+id/option_title"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_alignParentTop="true"
+					android:layout_toEndOf="@id/icon"
+					android:textAppearance="@style/m3_body_medium"
+					android:textColor="?colorM3OnSurface"
+					android:text="@string/create_collection_visibility_public"/>
+
+				<TextView
+					android:id="@+id/option_description"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_toEndOf="@id/icon"
+					android:layout_below="@id/option_title"
+					android:layout_marginTop="3dp"
+					android:textAppearance="@style/m3_body_small"
+					android:textColor="?colorM3OnSurfaceVariant"
+					android:text="@string/create_collection_visibility_public_description"/>
+
+			</org.joinmastodon.android.ui.views.CheckableRelativeLayout>
+
+			<org.joinmastodon.android.ui.views.CheckableRelativeLayout
+				android:id="@+id/visibility_unlisted"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingHorizontal="16dp"
+				android:paddingVertical="4dp"
+				android:background="?android:selectableItemBackground"
+				tools:ignore="DuplicateIds">
+
+				<ImageView
+					android:id="@+id/icon"
+					android:layout_width="40dp"
+					android:layout_height="40dp"
+					android:layout_alignParentTop="true"
+					android:layout_alignParentStart="true"
+					android:layout_marginEnd="4dp"
+					android:importantForAccessibility="no"
+					android:scaleType="center"
+					android:duplicateParentState="true"/>
+
+				<TextView
+					android:id="@+id/option_title"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_alignParentTop="true"
+					android:layout_toEndOf="@id/icon"
+					android:textAppearance="@style/m3_body_medium"
+					android:textColor="?colorM3OnSurface"
+					android:text="@string/create_collection_visibility_unlisted"/>
+
+				<TextView
+					android:id="@+id/option_description"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_toEndOf="@id/icon"
+					android:layout_below="@id/option_title"
+					android:layout_marginTop="3dp"
+					android:textAppearance="@style/m3_body_small"
+					android:textColor="?colorM3OnSurfaceVariant"
+					android:text="@string/create_collection_visibility_unlisted_description"/>
+
+			</org.joinmastodon.android.ui.views.CheckableRelativeLayout>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="16dp"
+				android:layout_marginVertical="4dp"
+				android:textAppearance="@style/m3_label_large"
+				android:textColor="?colorM3OnSurface"
+				android:text="@string/create_collection_content_warning"/>
+
+			<org.joinmastodon.android.ui.views.CheckableRelativeLayout
+				android:id="@+id/sensitive"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingHorizontal="16dp"
+				android:paddingVertical="4dp"
+				android:background="?android:selectableItemBackground"
+				tools:ignore="DuplicateIds">
+
+				<ImageView
+					android:id="@+id/icon"
+					android:layout_width="40dp"
+					android:layout_height="40dp"
+					android:layout_alignParentTop="true"
+					android:layout_alignParentStart="true"
+					android:layout_marginEnd="4dp"
+					android:importantForAccessibility="no"
+					android:scaleType="center"
+					android:duplicateParentState="true"/>
+
+				<TextView
+					android:id="@+id/option_title"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_alignParentTop="true"
+					android:layout_toEndOf="@id/icon"
+					android:textAppearance="@style/m3_body_medium"
+					android:textColor="?colorM3OnSurface"
+					android:text="@string/create_collection_sensitive"/>
+
+				<TextView
+					android:id="@+id/option_description"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_toEndOf="@id/icon"
+					android:layout_below="@id/option_title"
+					android:layout_marginTop="3dp"
+					android:textAppearance="@style/m3_body_small"
+					android:textColor="?colorM3OnSurfaceVariant"
+					android:text="@string/create_collection_sensitive_description"/>
+
+			</org.joinmastodon.android.ui.views.CheckableRelativeLayout>
+
+		</LinearLayout>
+
+	</ScrollView>
+
+	<LinearLayout
+		android:id="@+id/button_bar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:background="@drawable/bg_onboarding_panel">
+
+		<Button
+			android:id="@+id/btn_next"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="16dp"
+			android:layout_marginRight="16dp"
+			android:layout_marginTop="8dp"
+			android:layout_marginBottom="16dp"
+			android:minWidth="145dp"
+			style="@style/Widget.Mastodon.M3.Button.Filled"
+			android:text="@string/do_create_collection" />
+
+	</LinearLayout>
+
+</me.grishka.appkit.views.FragmentRootLinearLayout>

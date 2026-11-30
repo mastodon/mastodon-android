@@ -41,6 +41,7 @@ public abstract class BaseAccountListFragment extends MastodonRecyclerFragment<A
 	protected ArrayList<APIRequest<?>> relationshipsRequests=new ArrayList<>();
 	protected int itemLayoutRes=R.layout.item_account_list;
 	protected boolean addTopPadding=true, addBottomPadding=true;
+	protected AccountsAdapter adapter;
 
 	public BaseAccountListFragment(){
 		super(40);
@@ -107,7 +108,8 @@ public abstract class BaseAccountListFragment extends MastodonRecyclerFragment<A
 
 	@Override
 	protected RecyclerView.Adapter getAdapter(){
-		return new AccountsAdapter();
+		adapter=new AccountsAdapter(data);
+		return adapter;
 	}
 
 	@Override
@@ -152,8 +154,11 @@ public abstract class BaseAccountListFragment extends MastodonRecyclerFragment<A
 	}
 
 	protected class AccountsAdapter extends UsableRecyclerView.Adapter<AccountViewHolder> implements ImageLoaderRecyclerAdapter{
-		public AccountsAdapter(){
+		private final List<AccountViewModel> data;
+
+		public AccountsAdapter(List<AccountViewModel> data){
 			super(imgLoader);
+			this.data=data;
 		}
 
 		@NonNull

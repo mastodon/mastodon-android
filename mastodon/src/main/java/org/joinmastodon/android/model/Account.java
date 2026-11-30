@@ -2,6 +2,8 @@ package org.joinmastodon.android.model;
 
 import android.text.TextUtils;
 
+import com.google.gson.annotations.SerializedName;
+
 import org.joinmastodon.android.GlobalUserPreferences;
 import org.joinmastodon.android.api.ObjectValidationException;
 import org.joinmastodon.android.api.RequiredField;
@@ -139,6 +141,7 @@ public non-sealed class Account extends BaseModel implements AccountOrPartial{
 	public boolean showMedia=true;
 	public boolean showMediaReplies=false;
 	public boolean showFeatured=true;
+	public FeatureApproval featureApproval;
 
 	public State state;
 
@@ -280,5 +283,37 @@ public non-sealed class Account extends BaseModel implements AccountOrPartial{
 		public boolean approved;
 		public String error;
 		public String errorCode;
+	}
+
+	@Parcel
+	public static class FeatureApproval{
+		public List<String> manual;
+		public List<String> automatic;
+		public FeaturePolicy currentUser=FeaturePolicy.UNKNOWN;
+
+		public boolean isAllowed(){
+			return currentUser!=null && currentUser.isAllowed();
+		}
+
+		public boolean canBeAddedByFollowers(){
+			return (manual!=null && manual.contains("followers")) || (automatic!=null && automatic.contains("followers"));
+		}
+	}
+
+	public enum FeaturePolicy{
+		@SerializedName("automatic")
+		AUTOMATIC,
+		@SerializedName("manual")
+		MANUAL,
+		@SerializedName("denied")
+		DENIED,
+		@SerializedName("unknown")
+		UNKNOWN,
+		@SerializedName("missing")
+		MISSING;
+
+		public boolean isAllowed(){
+			return this==AUTOMATIC || this==MANUAL;
+		}
 	}
 }

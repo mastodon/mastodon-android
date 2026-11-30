@@ -154,4 +154,9 @@ public class AddNewListMembersFragment extends AccountSearchFragment{
 		super.onSaveInstanceState(outState);
 		outState.putStringArrayList("accountIDs", new ArrayList<>(accountIDsInList));
 	}
+
+	@Override
+	protected boolean allowEmptyQuery(){
+		return true;
+	}
 }

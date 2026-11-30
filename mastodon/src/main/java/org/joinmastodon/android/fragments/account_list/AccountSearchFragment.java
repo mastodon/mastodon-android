@@ -103,7 +103,11 @@ public class AccountSearchFragment extends BaseAccountListFragment{
 			currentRequest.cancel();
 			currentRequest=null;
 		}
-		if(!TextUtils.isEmpty(currentQuery))
+		if(!TextUtils.isEmpty(currentQuery) || allowEmptyQuery())
 			loadData();
+	}
+
+	protected boolean allowEmptyQuery(){
+		return false;
 	}
 }

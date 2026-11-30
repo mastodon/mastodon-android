@@ -38,7 +38,7 @@ import me.grishka.appkit.imageloader.requests.ImageLoaderRequest;
 
 public abstract class CollectionListFragment extends MastodonRecyclerFragment<CollectionViewModel>{
 	protected String accountID;
-	private Map<String, Account> extraAccountsForCollections=new HashMap<>();
+	protected Map<String, Account> extraAccountsForCollections=new HashMap<>();
 	private Map<String, Relationship> relationships=new HashMap<>();
 	private ArrayList<APIRequest<?>> currentRequests=new ArrayList<>();
 	protected Account profileAccount;
@@ -115,7 +115,7 @@ public abstract class CollectionListFragment extends MastodonRecyclerFragment<Co
 				.exec(accountID);
 	}
 
-	private void loadAccountsForCollections(Set<String> ids){
+	protected void loadAccountsForCollections(Set<String> ids){
 		GetAccountsByIDs req=new GetAccountsByIDs(ids);
 		currentRequests.add(req);
 		req.setCallback(new Callback<>(){

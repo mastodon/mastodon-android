@@ -133,6 +133,24 @@ public abstract class Instance extends BaseModel{
 		return "https://"+getDomain()+"/terms-of-service";
 	}
 
+	public int getCollectionsMaxItems(){
+		if(configuration!=null && configuration.collections!=null && configuration.collections.maxItems>0)
+			return configuration.collections.maxItems;
+		return 25;
+	}
+
+	public int getCollectionsMaxNameLength(){
+		if(configuration!=null && configuration.collections!=null && configuration.collections.maxNameLength>0)
+			return configuration.collections.maxNameLength;
+		return 40;
+	}
+
+	public int getCollectionsMaxDescriptionLength(){
+		if(configuration!=null && configuration.collections!=null && configuration.collections.maxDescriptionLength>0)
+			return configuration.collections.maxDescriptionLength;
+		return 100;
+	}
+
 	@Parcel
 	public static class Rule{
 		public String id;
@@ -180,6 +198,7 @@ public abstract class Instance extends BaseModel{
 		public TimelineAccessConfiguration timelinesAccess;
 		public VapidConfiguration vapid;
 		public TranslationConfiguration translation;
+		public CollectionsConfiguration collections;
 	}
 
 	@Parcel
@@ -237,6 +256,13 @@ public abstract class Instance extends BaseModel{
 	@Parcel
 	public static class TranslationConfiguration{
 		public boolean enabled=true;
+	}
+
+	@Parcel
+	public static class CollectionsConfiguration{
+		public int maxItems;
+		public int maxNameLength;
+		public int maxDescriptionLength;
 	}
 
 	public enum TimelineAccessValue{

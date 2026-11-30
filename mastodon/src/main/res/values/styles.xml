@@ -446,11 +446,11 @@
 
 	<style name="action_bar_title" parent="android:TextAppearance.Material.Widget.ActionBar.Title">
 		<item name="android:fontFamily">@font/cal_noto_sans</item>
-		<item name="android:textSize">20dp</item>
+		<item name="android:textSize">18dp</item>
 		<item name="android:textColor">?colorM3OnSurface</item>
 	</style>
 
-	<style name="action_bar_subtitle" parent="m3_title_small">
+	<style name="action_bar_subtitle" parent="m3_label_medium">
 		<item name="android:textColor">?colorM3OnSurfaceVariant</item>
 	</style>
 
@@ -463,7 +463,8 @@
 	</style>
 
 	<style name="action_mode_title" parent="android:TextAppearance.Material.Widget.ActionMode.Title">
-		<item name="android:fontFamily">sans-serif</item>
+		<item name="android:fontFamily">@font/cal_noto_sans</item>
+		<item name="android:textSize">18dp</item>
 		<item name="android:textColor">?colorM3OnPrimary</item>
 	</style>
 
