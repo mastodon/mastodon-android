@@ -4,17 +4,7 @@
 	android:orientation="vertical"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:paddingTop="8dp">
-
-	<TextView
-		android:id="@+id/description"
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:layout_marginHorizontal="16dp"
-		android:layout_marginBottom="8dp"
-		android:textAppearance="@style/m3_body_large"
-		android:textColor="?colorM3OnSurface"
-		tools:text="Collection description"/>
+	android:paddingBottom="8dp">
 
 	<RelativeLayout
 		android:id="@+id/self_banner"
@@ -27,14 +17,14 @@
 
 		<ImageView
 			android:id="@+id/self_banner_icon"
-			android:layout_width="28dp"
-			android:layout_height="28dp"
+			android:layout_width="24dp"
+			android:layout_height="24dp"
 			android:layout_alignParentStart="true"
 			android:layout_alignParentTop="true"
-			android:layout_marginEnd="8dp"
+			android:layout_marginEnd="12dp"
 			android:background="@drawable/bg_m3_surface3"
-			android:src="@drawable/ic_star_20px"
-			android:padding="6dp"
+			android:src="@drawable/ic_phosphor_star_16px"
+			android:scaleType="center"
 			android:tint="?colorM3OnSurface"
 			android:importantForAccessibility="no"/>
 
@@ -44,9 +34,10 @@
 			android:layout_height="wrap_content"
 			android:layout_toEndOf="@id/self_banner_icon"
 			android:layout_alignParentTop="true"
-			android:minHeight="22dp"
+			android:layout_marginBottom="2dp"
+			android:minHeight="20dp"
 			android:gravity="start|center_vertical"
-			android:textAppearance="@style/m3_title_medium"
+			android:textAppearance="@style/m3_body_medium_emphasized"
 			android:textColor="?colorM3OnSurface"
 			android:text="@string/you_are_in_collection"/>
 
@@ -56,7 +47,7 @@
 			android:layout_height="wrap_content"
 			android:layout_below="@id/self_banner_title"
 			android:layout_toEndOf="@id/self_banner_icon"
-			android:textAppearance="@style/m3_body_medium"
+			android:textAppearance="@style/m3_body_small"
 			android:textColor="?colorM3OnSurface"
 			tools:text="Gregory added you on 7 Sep 2007"/>
 
@@ -66,20 +57,149 @@
 			android:layout_height="32dp"
 			android:layout_below="@id/self_banner_description"
 			android:layout_toEndOf="@id/self_banner_icon"
-			android:layout_marginTop="8dp"
+			android:layout_marginTop="6dp"
 			style="@style/Widget.Mastodon.M3.Button.Tonal"
 			android:text="@string/remove_self_from_collection"/>
 
 	</RelativeLayout>
 
-	<TextView
-		android:id="@+id/account_count"
+	<RelativeLayout
+		android:id="@+id/sensitive_banner"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
+		android:background="@drawable/rect_12dp"
+		android:backgroundTint="?colorWarningSoftest"
 		android:layout_marginHorizontal="16dp"
 		android:layout_marginVertical="8dp"
-		android:textAppearance="@style/m3_title_medium"
+		android:padding="12dp">
+
+		<ImageView
+			android:id="@+id/banner_icon"
+			android:layout_width="24dp"
+			android:layout_height="24dp"
+			android:layout_alignParentStart="true"
+			android:layout_alignParentTop="true"
+			android:layout_marginEnd="12dp"
+			android:background="@drawable/white_circle"
+			android:backgroundTint="?colorWarningSoft"
+			android:src="@drawable/ic_phosphor_warning_16px"
+			android:scaleType="center"
+			android:tint="?colorM3OnSurface"
+			android:importantForAccessibility="no" />
+
+		<TextView
+			android:id="@+id/banner_title"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_toEndOf="@id/banner_icon"
+			android:layout_alignParentTop="true"
+			android:layout_marginBottom="2dp"
+			android:minHeight="20dp"
+			android:gravity="start|center_vertical"
+			android:textAppearance="@style/m3_body_medium_emphasized"
+			android:textColor="?colorM3OnSurface"
+			android:text="@string/sensitive_content" />
+
+		<TextView
+			android:id="@+id/banner_description"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/banner_title"
+			android:layout_toEndOf="@id/banner_icon"
+			android:textAppearance="@style/m3_body_small"
+			android:textColor="?colorM3OnSurface"
+			android:text="@string/collection_sensitive_description" />
+
+		<Button
+			android:id="@+id/show"
+			android:layout_width="wrap_content"
+			android:layout_height="32dp"
+			android:layout_below="@id/banner_description"
+			android:layout_toEndOf="@id/banner_icon"
+			android:layout_marginTop="6dp"
+			style="@style/Widget.Mastodon.M3.Button.Tonal.Warning"
+			android:text="@string/show" />
+
+	</RelativeLayout>
+
+	<TextView
+		android:id="@+id/title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginHorizontal="20dp"
+		android:layout_marginBottom="4dp"
+		android:textAppearance="@style/m3_title_large"
 		android:textColor="?colorM3OnSurface"
-		tools:text="8 accounts"/>
+		tools:text="Some very cool people"/>
+
+	<TextView
+		android:id="@+id/description"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginHorizontal="20dp"
+		android:layout_marginVertical="4dp"
+		android:textAppearance="@style/m3_body_small"
+		android:textColor="?colorM3OnSurfaceVariant"
+		tools:text="Collection description"/>
+
+	<TextView
+		android:id="@+id/topic"
+		android:layout_width="wrap_content"
+		android:layout_height="20dp"
+		android:layout_marginHorizontal="20dp"
+		android:layout_marginVertical="4dp"
+		android:background="@drawable/round_rect"
+		android:backgroundTint="?colorM3SurfaceVariant"
+		android:paddingHorizontal="4dp"
+		android:textAppearance="@style/m3_label_small"
+		android:textColor="?colorM3OnSurfaceVariant"
+		android:gravity="center"
+		tools:text="#hashtag"/>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:gravity="center_vertical"
+		android:paddingHorizontal="20dp">
+
+		<LinearLayout
+			android:layout_width="0px"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:layout_marginEnd="10dp"
+			android:orientation="vertical">
+
+			<org.joinmastodon.android.ui.views.LinkedTextView
+				android:id="@+id/author"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="2dp"
+				android:textAppearance="@style/m3_label_medium"
+				android:textColor="?colorM3OnSurfaceVariant"
+				android:singleLine="true"
+				android:ellipsize="end"
+				tools:text="by @imani"/>
+
+			<TextView
+				android:id="@+id/account_count"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:textAppearance="@style/m3_label_medium"
+				android:textColor="?colorM3OnSurfaceVariant"
+				android:singleLine="true"
+				android:ellipsize="end"
+				tools:text="8 accounts"/>
+
+		</LinearLayout>
+
+		<Button
+			android:id="@+id/sort"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			style="@style/Widget.Mastodon.M3.Button.Outlined.Neutral"
+			android:text="@string/collection_sort_by"/>
+
+	</LinearLayout>
 
 </LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:state_checked="true">
+		<vector android:width="20dp" android:height="20dp" android:viewportWidth="20" android:viewportHeight="20">
+			<path android:pathData="M3.125 11.25L7.5 15.625L17.5 5.625" android:strokeWidth="2" android:strokeColor="?colorM3OnSurface" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+		</vector>
+	</item>
+	<item>
+		<shape>
+			<size android:width="20dp" android:height="20dp"/>
+		</shape>
+	</item>
+</selector>

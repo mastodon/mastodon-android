@@ -543,6 +543,14 @@
 		<item name="android:popupElevation">3dp</item>
 	</style>
 
+	<style name="ThemeOverlay.Mastodon.PopupMenu" parent="">
+		<item name="android:radioButtonStyle">@style/Widget.Mastodon.M3.MenuRadioButton</item>
+	</style>
+
+	<style name="Widget.Mastodon.M3.MenuRadioButton" parent="">
+		<item name="android:button">@drawable/ic_menu_item_checked</item>
+	</style>
+
 	<style name="Widget.Mastodon.M3.Button" parent="android:Widget.Material.Button">
 		<item name="android:textAllCaps">false</item>
 		<item name="android:textSize">14dp</item>
@@ -707,6 +715,13 @@
 		<item name="android:textSize">14dp</item>
 		<item name="android:lineSpacingExtra">4dp</item>
 		<item name="android:lineHeight">20dp</item>
+	</style>
+
+	<style name="m3_body_medium_emphasized">
+		<item name="android:textSize">14dp</item>
+		<item name="android:lineSpacingExtra">4dp</item>
+		<item name="android:lineHeight">20dp</item>
+		<item name="android:fontFamily">sans-serif-medium</item>
 	</style>
 
 	<style name="m3_body_small">

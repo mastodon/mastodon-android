@@ -106,8 +106,7 @@ public class AccountViewHolder extends BindableViewHolder<AccountViewModel> impl
 		actionProgress=findViewById(R.id.action_progress);
 		menuButton=findViewById(R.id.options_btn);
 
-		avatar.setOutlineProvider(OutlineProviders.roundedRect(10));
-		avatar.setClipToOutline(true);
+		OutlineProviders.clipToOval(avatar);
 
 		button.setOnClickListener(this::onButtonClick);
 
