@@ -51,7 +51,7 @@ public class HashtagTimelineFragment extends StatusListFragment{
 	private String maxID;
 
 	public HashtagTimelineFragment(){
-		setListLayoutId(R.layout.recycler_fragment_with_fab);
+		setListLayoutId(R.layout.recycler_fragment_post_list_with_fab);
 	}
 
 	@Override
