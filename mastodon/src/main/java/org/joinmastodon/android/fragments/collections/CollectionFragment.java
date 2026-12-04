@@ -1,11 +1,14 @@
 package org.joinmastodon.android.fragments.collections;
 
+import android.app.AlertDialog;
 import android.app.Fragment;
-import android.content.Context;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.res.TypedArray;
 import android.graphics.Outline;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.ContextThemeWrapper;
@@ -21,11 +24,19 @@ import android.widget.Button;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
+import com.squareup.otto.Subscribe;
+
+import org.joinmastodon.android.E;
 import org.joinmastodon.android.GlobalUserPreferences;
 import org.joinmastodon.android.R;
+import org.joinmastodon.android.api.requests.collections.DeleteCollection;
 import org.joinmastodon.android.api.requests.collections.GetCollection;
 import org.joinmastodon.android.api.requests.collections.RevokeCollectionItem;
 import org.joinmastodon.android.api.session.AccountSessionManager;
+import org.joinmastodon.android.events.CollectionDeletedEvent;
+import org.joinmastodon.android.events.CollectionItemAddedEvent;
+import org.joinmastodon.android.events.CollectionItemRemovedEvent;
+import org.joinmastodon.android.events.CollectionUpdatedEvent;
 import org.joinmastodon.android.fragments.account_list.BaseAccountListFragment;
 import org.joinmastodon.android.fragments.report.ReportReasonChoiceFragment;
 import org.joinmastodon.android.model.Account;
@@ -35,8 +46,10 @@ import org.joinmastodon.android.model.collections.AccountCollection;
 import org.joinmastodon.android.model.collections.CollectionItem;
 import org.joinmastodon.android.model.collections.CollectionWithAccounts;
 import org.joinmastodon.android.model.viewmodel.AccountViewModel;
+import org.joinmastodon.android.model.viewmodel.AccountViewModelInCollection;
 import org.joinmastodon.android.model.viewmodel.CollectionViewModel;
 import org.joinmastodon.android.ui.DividerItemDecoration;
+import org.joinmastodon.android.ui.M3AlertDialogBuilder;
 import org.joinmastodon.android.ui.OutlineProviders;
 import org.joinmastodon.android.ui.sheets.GenericConfirmationSheet;
 import org.joinmastodon.android.ui.text.HtmlParser;
@@ -101,6 +114,13 @@ public class CollectionFragment extends BaseAccountListFragment{
 		setTitle(getArguments().getString("collectionTitle"));
 		setHasOptionsMenu(true);
 		loadData();
+		E.register(this);
+	}
+
+	@Override
+	public void onDestroy(){
+		super.onDestroy();
+		E.unregister(this);
 	}
 
 	@Override
@@ -238,8 +258,11 @@ public class CollectionFragment extends BaseAccountListFragment{
 			menu.setGroupDividerEnabled(true);
 		}
 		if(AccountSessionManager.getInstance().isSelf(accountID, collectionAuthor)){
-			menu.setGroupVisible(R.id.menu_group2, false);
+			menu.findItem(R.id.block).setVisible(false);
+			menu.findItem(R.id.report).setVisible(false);
+			UiUtils.makeMenuItemRed(getActivity(), menu.findItem(R.id.delete));
 		}else{
+			menu.findItem(R.id.delete).setVisible(false);
 			UiUtils.makeMenuItemRed(getActivity(), menu.findItem(R.id.report));
 			UiUtils.makeMenuItemRed(getActivity(), menu.findItem(R.id.block));
 		}
@@ -248,8 +271,9 @@ public class CollectionFragment extends BaseAccountListFragment{
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item){
 		int id=item.getItemId();
-		if(id==R.id.open_in_browser){
-			UiUtils.launchWebBrowser(getActivity(), collection.url);
+		if(id==R.id.copy_link){
+			getActivity().getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(null, collection.url));
+			UiUtils.maybeShowTextCopiedToast(getActivity());
 		}else if(id==R.id.report){
 			Bundle args=new Bundle();
 			args.putString("account", accountID);
@@ -265,6 +289,45 @@ public class CollectionFragment extends BaseAccountListFragment{
 				accounts.put(avm.account.id, avm.account);
 			CollectionViewModel cvm=new CollectionViewModel(collection, accounts);
 			new ShareCollectionAlertController(getActivity(), cvm, accountID).show();
+		}else if(id==R.id.delete){
+			AlertDialog alert=new M3AlertDialogBuilder(getActivity())
+					.setTitle(getString(R.string.confirm_delete_collection, collection.name))
+					.setMessage(R.string.action_cannot_be_undone)
+					.setPositiveButton(R.string.delete, null)
+					.setNegativeButton(R.string.cancel, null)
+					.show();
+			Button button=alert.getButton(AlertDialog.BUTTON_POSITIVE);
+			button.setTextColor(UiUtils.getThemeColor(getActivity(), R.attr.colorM3Error));
+			button.setOnClickListener(v->{
+				new DeleteCollection(collectionID)
+						.setCallback(new Callback<>(){
+							@Override
+							public void onSuccess(Void result){
+								E.post(new CollectionDeletedEvent(accountID, collectionID));
+								Nav.finish(CollectionFragment.this);
+								alert.dismiss();
+							}
+
+							@Override
+							public void onError(ErrorResponse error){
+								error.showToast(getActivity());
+							}
+						})
+						.wrapAlertButtonProgress(alert)
+						.exec(accountID);
+			});
+		}else if(id==R.id.edit_accounts){
+			Bundle args=UiUtils.makeAccountArgs(accountID);
+			args.putString("collectionID", collectionID);
+			args.putParcelableArrayList("accounts", (ArrayList<? extends Parcelable>) data.stream()
+					.map(avm->Parcels.wrap(avm.account)).collect(Collectors.toCollection(ArrayList<Parcelable>::new)));
+			args.putParcelableArrayList("collectionItems", (ArrayList<? extends Parcelable>) data.stream()
+					.map(avm->Parcels.wrap(((AccountViewModelInCollection)avm).item)).collect(Collectors.toCollection(ArrayList<Parcelable>::new)));
+			Nav.go(getActivity(), CreateCollectionAccountListFragment.class, args);
+		}else if(id==R.id.edit_details){
+			Bundle args=UiUtils.makeAccountArgs(accountID);
+			args.putParcelable("collection", Parcels.wrap(collection));
+			Nav.go(getActivity(), CreateCollectionDetailsFragment.class, args);
 		}
 		return true;
 	}
@@ -280,6 +343,44 @@ public class CollectionFragment extends BaseAccountListFragment{
 				return true;
 			}
 		});
+	}
+
+	@Subscribe
+	public void onCollectionItemAdded(CollectionItemAddedEvent ev){
+		if(ev.accountID().equals(accountID) && ev.collectionID().equals(collectionID)){
+			int maxIndex=0;
+			for(AccountViewModel avm:data){
+				maxIndex=Math.max(maxIndex, ((AccountViewModelInCollection)avm).initialIndex);
+			}
+			data.add(new AccountViewModelInCollection(ev.account(), accountID, getActivity(), ev.item(), maxIndex+1));
+			adapter.notifyItemInserted(data.size()-1);
+			updateHeader();
+			sortItems(data);
+		}
+	}
+
+	@Subscribe
+	public void onCollectionItemRemoved(CollectionItemRemovedEvent ev){
+		if(ev.accountID().equals(accountID) && ev.collectionID().equals(collectionID)){
+			for(int i=0;i<data.size();i++){
+				AccountViewModel avm=data.get(i);
+				if(avm.account.id.equals(ev.collectionAccountID())){
+					data.remove(i);
+					adapter.notifyItemRemoved(i);
+					updateHeader();
+					sortItems(data);
+					break;
+				}
+			}
+		}
+	}
+
+	@Subscribe
+	public void onCollectionUpdated(CollectionUpdatedEvent ev){
+		if(ev.accountID().equals(accountID) && ev.collection().id.equals(collectionID)){
+			collection=ev.collection();
+			updateHeader();
+		}
 	}
 
 	private void updateHeader(){
@@ -459,16 +560,5 @@ public class CollectionFragment extends BaseAccountListFragment{
 		ACTIVITY,
 		FOLLOWERS,
 		DATE_ADDED
-	}
-
-	private static class AccountViewModelInCollection extends AccountViewModel{
-		public final CollectionItem item;
-		public final int initialIndex;
-
-		public AccountViewModelInCollection(Account account, String accountID, Context context, CollectionItem item, int initialIndex){
-			super(account, accountID, true, context);
-			this.item=item;
-			this.initialIndex=initialIndex;
-		}
 	}
 }

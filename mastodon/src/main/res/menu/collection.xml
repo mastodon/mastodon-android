@@ -2,9 +2,14 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 	<item android:id="@+id/share" android:title="@string/button_share" android:icon="@drawable/ic_phosphor_share_network_light" android:showAsAction="always"/>
 	<group android:id="@+id/menu_group1">
-		<item android:id="@+id/open_in_browser" android:title="@string/open_in_browser"/>
+		<item android:id="@+id/copy_link" android:title="@string/fallback_menu_item_copy_link"/>
 	</group>
 	<group android:id="@+id/menu_group2">
+		<item android:id="@+id/edit_accounts" android:title="@string/edit_collection_accounts"/>
+		<item android:id="@+id/edit_details" android:title="@string/edit_collection_details"/>
+	</group>
+	<group android:id="@+id/menu_group3">
+		<item android:id="@+id/delete" android:title="@string/delete_collection"/>
 		<item android:id="@+id/report" android:title="@string/report_collection"/>
 		<item android:id="@+id/block" android:title="@string/block_account"/>
 	</group>

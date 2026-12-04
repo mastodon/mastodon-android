@@ -20,8 +20,11 @@ import org.joinmastodon.android.api.requests.collections.GetAccountCollections;
 import org.joinmastodon.android.api.requests.collections.GetCollectionsFeaturingAccount;
 import org.joinmastodon.android.api.session.AccountSessionManager;
 import org.joinmastodon.android.events.CollectionCreatedEvent;
+import org.joinmastodon.android.events.CollectionDeletedEvent;
+import org.joinmastodon.android.events.CollectionItemAddedEvent;
+import org.joinmastodon.android.events.CollectionItemRemovedEvent;
+import org.joinmastodon.android.events.CollectionUpdatedEvent;
 import org.joinmastodon.android.model.AccountOrPartial;
-import org.joinmastodon.android.model.collections.AccountCollection;
 import org.joinmastodon.android.model.collections.AccountCollections;
 import org.joinmastodon.android.model.collections.CollectionItem;
 import org.joinmastodon.android.model.viewmodel.CollectionViewModel;
@@ -165,6 +168,69 @@ public class OwnCollectionListFragment extends CollectionListFragment{
 			needAccounts.removeAll(extraAccountsForCollections.keySet());
 			if(!needAccounts.isEmpty())
 				loadAccountsForCollections(needAccounts);
+		}
+	}
+
+	@Subscribe
+	public void onCollectionUpdated(CollectionUpdatedEvent ev){
+		if(ev.accountID().equals(accountID) && loaded){
+			for(int i=0;i<data.size();i++){
+				if(data.get(i).collection.id.equals(ev.collection().id)){
+					CollectionViewModel cvm=new CollectionViewModel(ev.collection(), (Map<String, AccountOrPartial>)(Object) extraAccountsForCollections);
+					data.set(i, cvm);
+					adapter.notifyItemChanged(i);
+					break;
+				}
+			}
+		}
+	}
+
+	@Subscribe
+	public void onCollectionDeleted(CollectionDeletedEvent ev){
+		if(showOwn && ev.accountID().equals(accountID) && loaded){
+			for(int i=0;i<data.size();i++){
+				if(data.get(i).collection.id.equals(ev.collectionID())){
+					data.remove(i);
+					adapter.notifyItemRemoved(i);
+					break;
+				}
+			}
+		}
+	}
+
+	@Subscribe
+	public void onCollectionItemAdded(CollectionItemAddedEvent ev){
+		if(ev.accountID().equals(accountID)){
+			for(int i=0;i<data.size();i++){
+				CollectionViewModel cvm=data.get(i);
+				if(cvm.collection.id.equals(ev.collectionID())){
+					cvm.collection.items.add(ev.item());
+					cvm.collection.itemCount=cvm.collection.items.size();
+					cvm.updateAccounts(Map.of(ev.account().id, ev.account()));
+					extraAccountsForCollections.put(ev.account().id, ev.account());
+					cvm.updateAccounts((Map<String, AccountOrPartial>)(Object) extraAccountsForCollections);
+					adapter.notifyItemChanged(i);
+					imgLoader.forceUpdateImages();
+					break;
+				}
+			}
+		}
+	}
+
+	@Subscribe
+	public void onCollectionItemRemoved(CollectionItemRemovedEvent ev){
+		if(ev.accountID().equals(accountID)){
+			for(int i=0;i<data.size();i++){
+				CollectionViewModel cvm=data.get(i);
+				if(cvm.collection.id.equals(ev.collectionID())){
+					cvm.collection.items.removeIf(ci->ci.accountId.equals(ev.collectionAccountID()));
+					cvm.collection.itemCount=cvm.collection.items.size();
+					cvm.updateAccounts((Map<String, AccountOrPartial>)(Object) extraAccountsForCollections);
+					adapter.notifyItemChanged(i);
+					imgLoader.forceUpdateImages();
+					break;
+				}
+			}
 		}
 	}
 

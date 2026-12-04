@@ -1,5 +1,6 @@
 package org.joinmastodon.android.fragments.collections;
 
+import android.app.AlertDialog;
 import android.content.res.TypedArray;
 import android.os.Bundle;
 import android.os.Parcelable;
@@ -11,13 +12,22 @@ import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.squareup.otto.Subscribe;
+
+import org.joinmastodon.android.E;
 import org.joinmastodon.android.R;
+import org.joinmastodon.android.api.requests.collections.RemoveCollectionItem;
 import org.joinmastodon.android.api.session.AccountSessionManager;
+import org.joinmastodon.android.events.CollectionItemAddedEvent;
+import org.joinmastodon.android.events.CollectionItemRemovedEvent;
 import org.joinmastodon.android.fragments.account_list.AddCollectionMembersFragment;
 import org.joinmastodon.android.fragments.account_list.BaseAccountListFragment;
 import org.joinmastodon.android.model.Account;
+import org.joinmastodon.android.model.collections.CollectionItem;
 import org.joinmastodon.android.model.viewmodel.AccountViewModel;
+import org.joinmastodon.android.model.viewmodel.AccountViewModelInCollection;
 import org.joinmastodon.android.ui.DividerItemDecoration;
+import org.joinmastodon.android.ui.M3AlertDialogBuilder;
 import org.joinmastodon.android.ui.OutlineProviders;
 import org.joinmastodon.android.ui.utils.HideableSingleViewRecyclerAdapter;
 import org.joinmastodon.android.ui.utils.UiUtils;
@@ -28,10 +38,14 @@ import org.parceler.Parcels;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import androidx.recyclerview.widget.RecyclerView;
 import me.grishka.appkit.Nav;
+import me.grishka.appkit.api.Callback;
+import me.grishka.appkit.api.ErrorResponse;
 import me.grishka.appkit.utils.MergeRecyclerAdapter;
 import me.grishka.appkit.utils.V;
 
@@ -45,17 +59,42 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 	private Button nextButton;
 	private TextView countHeader;
 	private HideableSingleViewRecyclerAdapter countHeaderAdapter;
+	private String existingCollectionID;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState){
 		super.onCreate(savedInstanceState);
 		setLayout(R.layout.fragment_create_collection_accounts);
-		setTitle(R.string.create_collection);
-		setSubtitle(getString(R.string.step_x_of_y, 1, 2));
 		setEmptyText(R.string.create_collection_accounts_empty);
+		setRetainInstance(true);
 		setRefreshEnabled(false);
 		maxAccounts=AccountSessionManager.get(accountID).getInstanceInfo().getCollectionsMaxItems();
-		onDataLoaded(List.of());
+		existingCollectionID=getArguments().getString("collectionID");
+
+		if(existingCollectionID!=null){
+			setTitle(R.string.edit_collection_accounts);
+			Map<String, CollectionItem> itemsByAccount=getArguments().getParcelableArrayList("collectionItems").stream()
+					.map(Parcels::<CollectionItem>unwrap)
+					.collect(Collectors.toMap(item->item.accountId, Function.identity(), (a, b)->b));
+			onDataLoaded(getArguments().getParcelableArrayList("accounts").stream()
+					.map(p->{
+						Account account=Parcels.unwrap(p);
+						return new AccountViewModelInCollection(account, accountID, getActivity(), itemsByAccount.get(account.id), 0);
+					})
+					.collect(Collectors.toList()));
+			E.register(this);
+		}else{
+			setTitle(R.string.create_collection);
+			setSubtitle(getString(R.string.step_x_of_y, 1, 2));
+			onDataLoaded(List.of());
+		}
+	}
+
+	@Override
+	public void onDestroy(){
+		super.onDestroy();
+		if(existingCollectionID!=null)
+			E.unregister(this);
 	}
 
 	@Override
@@ -91,7 +130,12 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 			for(AccountViewModel avm:data)
 				ids.add(avm.account.id);
 			args.putStringArrayList("accountIDs", ids);
-			Nav.goForResult(getActivity(), AddCollectionMembersFragment.class, args, ADD_ACCOUNTS_RESULT, this);
+			if(existingCollectionID!=null){
+				args.putString("collectionID", existingCollectionID);
+				Nav.go(getActivity(), AddCollectionMembersFragment.class, args);
+			}else{
+				Nav.goForResult(getActivity(), AddCollectionMembersFragment.class, args, ADD_ACCOUNTS_RESULT, this);
+			}
 		});
 		updateAccountCount();
 
@@ -101,6 +145,8 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 
 		list.addItemDecoration(new DividerItemDecoration(getActivity(), R.attr.colorM3Outline, 0.5f, 0, 0, vh->vh instanceof AccountViewHolder));
 		nextButton.setOnClickListener(v->onButtonClick());
+		if(existingCollectionID!=null)
+			buttonBar.setVisibility(View.GONE);
 
 		return view;
 	}
@@ -115,7 +161,7 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 
 	@Override
 	public void onApplyWindowInsets(WindowInsets insets){
-		super.onApplyWindowInsets(UiUtils.applyBottomInsetToFixedView(buttonBar, insets));
+		super.onApplyWindowInsets(existingCollectionID==null ? UiUtils.applyBottomInsetToFixedView(buttonBar, insets) : insets);
 	}
 
 	@Override
@@ -163,9 +209,37 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 
 		button.setOnClickListener(v->{
 			int pos=holder.getAbsoluteAdapterPosition()-1;
-			data.remove(pos);
-			adapter.notifyItemRemoved(pos);
-			updateAccountCount();
+			if(existingCollectionID!=null){
+				AlertDialog alert=new M3AlertDialogBuilder(getActivity())
+						.setMessage(getString(R.string.collection_confirm_remove_account, holder.getItem().account.getDisplayUsername()))
+						.setPositiveButton(R.string.remove, null)
+						.setNegativeButton(R.string.cancel, null)
+						.show();
+				Button removeBtn=alert.getButton(AlertDialog.BUTTON_POSITIVE);
+				removeBtn.setOnClickListener(b->{
+					AccountViewModelInCollection avm=(AccountViewModelInCollection) holder.getItem();
+					new RemoveCollectionItem(existingCollectionID, avm.item.id)
+							.setCallback(new Callback<>(){
+								@Override
+								public void onSuccess(Void result){
+									alert.dismiss();
+									E.post(new CollectionItemRemovedEvent(accountID, existingCollectionID, avm.account.id));
+								}
+
+								@Override
+								public void onError(ErrorResponse error){
+									error.showToast(getActivity());
+								}
+							})
+							.wrapAlertButtonProgress(alert)
+							.exec(accountID);
+				});
+				removeBtn.setTextColor(UiUtils.getThemeColor(getActivity(), R.attr.colorM3Error));
+			}else{
+				data.remove(pos);
+				adapter.notifyItemRemoved(pos);
+				updateAccountCount();
+			}
 		});
 	}
 
@@ -175,6 +249,30 @@ public class CreateCollectionAccountListFragment extends BaseAccountListFragment
 		mergeAdapter.addAdapter(countHeaderAdapter);
 		mergeAdapter.addAdapter(super.getAdapter());
 		return mergeAdapter;
+	}
+
+	@Subscribe
+	public void onCollectionItemAdded(CollectionItemAddedEvent ev){
+		if(ev.accountID().equals(accountID) && ev.collectionID().equals(existingCollectionID)){
+			data.add(new AccountViewModelInCollection(ev.account(), accountID, getActivity(), ev.item(), 0));
+			adapter.notifyItemInserted(data.size()-1);
+			updateAccountCount();
+		}
+	}
+
+	@Subscribe
+	public void onCollectionItemRemoved(CollectionItemRemovedEvent ev){
+		if(ev.accountID().equals(accountID) && ev.collectionID().equals(existingCollectionID)){
+			for(int i=0;i<data.size();i++){
+				AccountViewModel avm=data.get(i);
+				if(avm.account.id.equals(ev.collectionAccountID())){
+					data.remove(i);
+					adapter.notifyItemRemoved(i);
+					updateAccountCount();
+					break;
+				}
+			}
+		}
 	}
 
 	private void updateAccountCount(){

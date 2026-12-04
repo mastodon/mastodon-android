@@ -1,10 +1,13 @@
 package org.joinmastodon.android.api;
 
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.net.Uri;
 import android.util.Log;
 import android.util.Pair;
+import android.view.WindowManager;
+import android.widget.Button;
 
 import com.google.gson.reflect.TypeToken;
 
@@ -13,6 +16,7 @@ import org.joinmastodon.android.api.session.AccountSession;
 import org.joinmastodon.android.api.session.AccountSessionManager;
 import org.joinmastodon.android.model.BaseModel;
 import org.joinmastodon.android.model.Token;
+import org.joinmastodon.android.ui.utils.UiUtils;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -49,6 +53,7 @@ public abstract class MastodonAPIRequest<T> extends APIRequest<T>{
 	boolean cacheable;
 	private ProgressDialog progressDialog;
 	protected boolean removeUnsupportedItems;
+	private Runnable afterRequestDone;
 
 	public MastodonAPIRequest(HttpMethod method, String path, Class<T> respClass){
 		this.path=path;
@@ -110,6 +115,20 @@ public abstract class MastodonAPIRequest<T> extends APIRequest<T>{
 			progressDialog.setOnCancelListener(dialog->cancel());
 		}
 		progressDialog.show();
+		afterRequestDone=progressDialog::dismiss;
+		return this;
+	}
+
+	public MastodonAPIRequest<T> wrapAlertButtonProgress(AlertDialog alert){
+		Button button=alert.getButton(AlertDialog.BUTTON_POSITIVE);
+		UiUtils.showProgressForAlertButton(button, true);
+		alert.setCancelable(false);
+		alert.getWindow().addFlags(WindowManager.LayoutParams.FLAG_LOCAL_FOCUS_MODE);
+		afterRequestDone=()->{
+			UiUtils.showProgressForAlertButton(button, false);
+			alert.setCancelable(true);
+			alert.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_LOCAL_FOCUS_MODE);
+		};
 		return this;
 	}
 
@@ -221,9 +240,8 @@ public abstract class MastodonAPIRequest<T> extends APIRequest<T>{
 
 	@Override
 	protected void onRequestDone(){
-		if(progressDialog!=null){
-			progressDialog.dismiss();
-		}
+		if(afterRequestDone!=null)
+			afterRequestDone.run();
 	}
 
 	public enum HttpMethod{

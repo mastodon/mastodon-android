@@ -1,7 +1,6 @@
 package org.joinmastodon.android.fragments.collections;
 
 import android.app.AlertDialog;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.TextUtils;
@@ -19,10 +18,13 @@ import android.widget.TextView;
 import org.joinmastodon.android.E;
 import org.joinmastodon.android.R;
 import org.joinmastodon.android.api.requests.collections.CreateCollection;
+import org.joinmastodon.android.api.requests.collections.UpdateCollection;
 import org.joinmastodon.android.api.session.AccountSessionManager;
 import org.joinmastodon.android.events.CollectionCreatedEvent;
+import org.joinmastodon.android.events.CollectionUpdatedEvent;
 import org.joinmastodon.android.fragments.MastodonToolbarFragment;
 import org.joinmastodon.android.model.Instance;
+import org.joinmastodon.android.model.collections.AccountCollection;
 import org.joinmastodon.android.model.collections.WrappedCollection;
 import org.joinmastodon.android.ui.M3AlertDialogBuilder;
 import org.joinmastodon.android.ui.utils.SimpleTextWatcher;
@@ -31,6 +33,7 @@ import org.joinmastodon.android.ui.viewcontrollers.ComposeLanguageAlertViewContr
 import org.joinmastodon.android.ui.views.CheckableRelativeLayout;
 import org.joinmastodon.android.ui.views.FloatingHintEditTextLayout;
 import org.joinmastodon.android.utils.ElevationOnScrollListener;
+import org.parceler.Parcels;
 
 import java.util.Locale;
 
@@ -53,12 +56,23 @@ public class CreateCollectionDetailsFragment extends MastodonToolbarFragment{
 
 	private ComposeLanguageAlertViewController.SelectedOption selectedLanguage;
 	private boolean discoverable=true, sensitive;
+	private AccountCollection existingCollection;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState){
 		super.onCreate(savedInstanceState);
-		setTitle(R.string.create_collection);
-		setSubtitle(getString(R.string.step_x_of_y, 2, 2));
+		setRetainInstance(true);
+		if(getArguments().containsKey("collection")){
+			existingCollection=Parcels.unwrap(getArguments().getParcelable("collection"));
+			discoverable=existingCollection.discoverable;
+			sensitive=existingCollection.sensitive;
+			if(existingCollection.language!=null)
+				selectedLanguage=new ComposeLanguageAlertViewController.SelectedOption(-1, Locale.forLanguageTag(existingCollection.language), null);
+			setTitle(R.string.edit_collection_details);
+		}else{
+			setTitle(R.string.create_collection);
+			setSubtitle(getString(R.string.step_x_of_y, 2, 2));
+		}
 		accountID=getArguments().getString("account");
 	}
 
@@ -105,6 +119,17 @@ public class CreateCollectionDetailsFragment extends MastodonToolbarFragment{
 			sensitive=!sensitive;
 			sensitiveButton.setChecked(sensitive);
 		});
+		sensitiveButton.setChecked(sensitive);
+		if(selectedLanguage!=null)
+			languageButton.setText(selectedLanguage.locale.getDisplayLanguage(Locale.getDefault()));
+
+		if(existingCollection!=null){
+			btn.setText(R.string.save);
+			nameField.setText(existingCollection.name);
+			descriptionField.setText(existingCollection.description);
+			if(existingCollection.tag!=null)
+				topicField.setText(existingCollection.tag.name);
+		}
 
 		return view;
 	}
@@ -132,25 +157,46 @@ public class CreateCollectionDetailsFragment extends MastodonToolbarFragment{
 	private void onButtonClick(){
 		String descr=descriptionField.getText().toString();
 		String topic=topicField.getText().toString();
-		new CreateCollection(nameField.getText().toString(), TextUtils.isEmpty(descr) ? null : descr, selectedLanguage==null ? null : selectedLanguage.locale.toLanguageTag(),
-				TextUtils.isEmpty(topic) ? null : topic, sensitive, discoverable, getArguments().getStringArrayList("accountIDs"))
-				.setCallback(new Callback<>(){
-					@Override
-					public void onSuccess(WrappedCollection result){
-						E.post(new CollectionCreatedEvent(accountID, result.collection));
-						setResult(true, null);
-						Nav.finish(CreateCollectionDetailsFragment.this);
-					}
+		if(existingCollection!=null){
+			new UpdateCollection(existingCollection.id, nameField.getText().toString(), TextUtils.isEmpty(descr) ? null : descr, selectedLanguage==null ? null : selectedLanguage.locale.toLanguageTag(),
+					TextUtils.isEmpty(topic) ? null : topic, sensitive, discoverable, getArguments().getStringArrayList("accountIDs"))
+					.setCallback(new Callback<>(){
+						@Override
+						public void onSuccess(WrappedCollection result){
+							E.post(new CollectionUpdatedEvent(accountID, result.collection));
+							Nav.finish(CreateCollectionDetailsFragment.this);
+						}
 
-					@Override
-					public void onError(ErrorResponse error){
-						if(getActivity()==null)
-							return;
-						error.showToast(getActivity());
-					}
-				})
-				.wrapProgress(getActivity(), R.string.loading, true)
-				.exec(accountID);
+						@Override
+						public void onError(ErrorResponse error){
+							if(getActivity()==null)
+								return;
+							error.showToast(getActivity());
+						}
+					})
+					.wrapProgress(getActivity(), R.string.loading, true)
+					.exec(accountID);
+		}else{
+			new CreateCollection(nameField.getText().toString(), TextUtils.isEmpty(descr) ? null : descr, selectedLanguage==null ? null : selectedLanguage.locale.toLanguageTag(),
+					TextUtils.isEmpty(topic) ? null : topic, sensitive, discoverable, getArguments().getStringArrayList("accountIDs"))
+					.setCallback(new Callback<>(){
+						@Override
+						public void onSuccess(WrappedCollection result){
+							E.post(new CollectionCreatedEvent(accountID, result.collection));
+							setResult(true, null);
+							Nav.finish(CreateCollectionDetailsFragment.this);
+						}
+
+						@Override
+						public void onError(ErrorResponse error){
+							if(getActivity()==null)
+								return;
+							error.showToast(getActivity());
+						}
+					})
+					.wrapProgress(getActivity(), R.string.loading, true)
+					.exec(accountID);
+		}
 	}
 
 	private void onLanguageClick(){

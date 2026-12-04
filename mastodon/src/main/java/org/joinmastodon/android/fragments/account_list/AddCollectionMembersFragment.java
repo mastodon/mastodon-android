@@ -9,14 +9,18 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import org.joinmastodon.android.E;
 import org.joinmastodon.android.R;
 import org.joinmastodon.android.api.requests.accounts.GetAccountFollowing;
 import org.joinmastodon.android.api.requests.accounts.GetAccountRelationships;
 import org.joinmastodon.android.api.requests.accounts.SearchAccounts;
+import org.joinmastodon.android.api.requests.collections.AddCollectionItem;
 import org.joinmastodon.android.api.session.AccountSessionManager;
+import org.joinmastodon.android.events.CollectionItemAddedEvent;
 import org.joinmastodon.android.model.Account;
 import org.joinmastodon.android.model.HeaderPaginationList;
 import org.joinmastodon.android.model.Relationship;
+import org.joinmastodon.android.model.collections.WrappedCollectionItem;
 import org.joinmastodon.android.model.viewmodel.AccountViewModel;
 import org.joinmastodon.android.ui.DividerItemDecoration;
 import org.joinmastodon.android.ui.utils.HideableSingleViewRecyclerAdapter;
@@ -32,9 +36,10 @@ import java.util.stream.Collectors;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import me.grishka.appkit.api.Callback;
+import me.grishka.appkit.api.ErrorResponse;
 import me.grishka.appkit.api.SimpleCallback;
 import me.grishka.appkit.utils.MergeRecyclerAdapter;
-import me.grishka.appkit.utils.SingleViewRecyclerAdapter;
 import me.grishka.appkit.utils.V;
 
 public class AddCollectionMembersFragment extends AccountSearchFragment{
@@ -44,6 +49,7 @@ public class AddCollectionMembersFragment extends AccountSearchFragment{
 	private AccountsAdapter mustFollowAdapter, unavailableAdapter;
 	private MergeRecyclerAdapter mergeAdapter;
 	private ArrayList<AccountViewModel> mustFollowAccounts=new ArrayList<>(), unavailableAccounts=new ArrayList<>();
+	private String existingCollectionID;
 
 	private HideableSingleViewRecyclerAdapter mustFollowSectionHeader, unavailableSectionHeader;
 	private int maxAccounts;
@@ -53,12 +59,13 @@ public class AddCollectionMembersFragment extends AccountSearchFragment{
 		super.onCreate(savedInstanceState);
 		accountIDsInList.addAll((savedInstanceState==null ? getArguments() : savedInstanceState).getStringArrayList("accountIDs"));
 		maxAccounts=AccountSessionManager.get(accountID).getInstanceInfo().getCollectionsMaxItems();
+		existingCollectionID=getArguments().getString("collectionID");
 		loadData();
 	}
 
 	@Override
 	public void onDestroy(){
-		if(!removedAccountIDs.isEmpty() || !addedAccounts.isEmpty()){
+		if(existingCollectionID==null && (!removedAccountIDs.isEmpty() || !addedAccounts.isEmpty())){
 			Bundle res=new Bundle();
 			res.putStringArrayList("removedAccounts", new ArrayList<>(removedAccountIDs));
 			res.putParcelableArray("addedAccounts", addedAccounts.stream().map(Parcels::wrap).toArray(Parcelable[]::new));
@@ -129,7 +136,36 @@ public class AddCollectionMembersFragment extends AccountSearchFragment{
 		button.setMinWidth(0);
 		button.setOnClickListener(v->{
 			AccountViewModel account=holder.getItem();
-			if(accountIDsInList.contains(account.account.id)){
+			if(existingCollectionID!=null){
+				holder.setActionProgressVisible(true);
+				holder.itemView.setHasTransientState(true);
+				new AddCollectionItem(existingCollectionID, account.account.id)
+						.setCallback(new Callback<>(){
+							@Override
+							public void onSuccess(WrappedCollectionItem result){
+								holder.setActionProgressVisible(false);
+								accountIDsInList.add(account.account.id);
+								E.post(new CollectionItemAddedEvent(accountID, existingCollectionID, result.collectionItem, account.account));
+								holder.itemView.setHasTransientState(false);
+								if(getActivity()==null)
+									return;
+								if(accountIDsInList.size()==maxAccounts)
+									rebindAllItems();
+								else
+									onBindViewHolder(holder);
+							}
+
+							@Override
+							public void onError(ErrorResponse error){
+								if(getActivity()==null)
+									return;
+								error.showToast(getActivity());
+								holder.setActionProgressVisible(false);
+								holder.itemView.setHasTransientState(false);
+							}
+						})
+						.exec(accountID);
+			}else if(accountIDsInList.contains(account.account.id)){
 				boolean wasMax=accountIDsInList.size()==maxAccounts;
 				accountIDsInList.remove(account.account.id);
 				removedAccountIDs.add(account.account.id);
@@ -160,9 +196,14 @@ public class AddCollectionMembersFragment extends AccountSearchFragment{
 		holder.itemView.setAlpha(1);
 		int textRes, styleRes;
 		if(accountIDsInList.contains(avm.account.id)){
-			textRes=R.string.remove;
-			styleRes=R.style.Widget_Mastodon_M3_Button_Tonal_Error;
-			button.setEnabled(true);
+			if(existingCollectionID==null){
+				textRes=R.string.remove;
+				styleRes=R.style.Widget_Mastodon_M3_Button_Tonal_Error;
+				button.setEnabled(true);
+			}else{
+				button.setVisibility(View.GONE);
+				return;
+			}
 		}else{
 			textRes=R.string.add;
 			styleRes=R.style.Widget_Mastodon_M3_Button_Filled;
