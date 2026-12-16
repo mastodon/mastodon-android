@@ -61,11 +61,11 @@ public class ComposerVisibilitySheet extends BottomSheet{
 		visibilitySpinner=findViewById(R.id.visibility_spinner);
 		ArrayList<ListItem<StatusPrivacy>> items=new ArrayList<>();
 		if(!maxVisibility.isLessVisibleThan(StatusPrivacy.PUBLIC))
-			items.add(new ListItem<>(R.string.visibility_public, R.string.visibility_subtitle_public, R.drawable.ic_public_24px, StatusPrivacy.PUBLIC, null));
+			items.add(new ListItem<>(R.string.visibility_public, R.string.visibility_subtitle_public, 0, StatusPrivacy.PUBLIC, null));
 		if(!maxVisibility.isLessVisibleThan(StatusPrivacy.UNLISTED))
-			items.add(new ListItem<>(R.string.visibility_unlisted, R.string.visibility_subtitle_unlisted, R.drawable.ic_clear_night_24px, StatusPrivacy.UNLISTED, null));
-		items.add(new ListItem<>(R.string.visibility_followers_only, R.string.visibility_subtitle_followers, R.drawable.ic_lock_24px, StatusPrivacy.PRIVATE, null));
-		items.add(new ListItem<>(R.string.visibility_private, R.string.visibility_subtitle_private, R.drawable.ic_alternate_email_24px, StatusPrivacy.DIRECT, null));
+			items.add(new ListItem<>(R.string.visibility_unlisted, R.string.visibility_subtitle_unlisted, 0, StatusPrivacy.UNLISTED, null));
+		items.add(new ListItem<>(R.string.visibility_followers_only, R.string.visibility_subtitle_followers, 0, StatusPrivacy.PRIVATE, null));
+		items.add(new ListItem<>(R.string.visibility_private, R.string.visibility_subtitle_private, 0, StatusPrivacy.DIRECT, null));
 		for(ListItem<?> item:items)
 			item.isEnabled=true;
 		visibilitySpinner.setAdapter(new SpinnerListItemsAdapter<>(new GenericListItemsAdapter<>(items)));

@@ -1119,10 +1119,10 @@ public class ComposeFragment extends MastodonToolbarFragment implements ComposeE
 				}
 				menu.dismiss();
 			};
-			items.add(new ListItem<>(R.string.visibility_public, R.string.visibility_subtitle_public, R.drawable.ic_public_24px, StatusPrivacy.PUBLIC, onClick));
-			items.add(new ListItem<>(R.string.visibility_unlisted, R.string.visibility_subtitle_unlisted, R.drawable.ic_clear_night_24px, StatusPrivacy.UNLISTED, onClick));
-			items.add(new ListItem<>(R.string.visibility_followers_only, R.string.visibility_subtitle_followers, R.drawable.ic_lock_24px, StatusPrivacy.PRIVATE, onClick));
-			items.add(new ListItem<>(R.string.visibility_private, R.string.visibility_subtitle_private, R.drawable.ic_alternate_email_24px, StatusPrivacy.DIRECT, onClick));
+			items.add(new ListItem<>(R.string.visibility_public, R.string.visibility_subtitle_public, 0, StatusPrivacy.PUBLIC, onClick));
+			items.add(new ListItem<>(R.string.visibility_unlisted, R.string.visibility_subtitle_unlisted, 0, StatusPrivacy.UNLISTED, onClick));
+			items.add(new ListItem<>(R.string.visibility_followers_only, R.string.visibility_subtitle_followers, 0, StatusPrivacy.PRIVATE, onClick));
+			items.add(new ListItem<>(R.string.visibility_private, R.string.visibility_subtitle_private, 0, StatusPrivacy.DIRECT, onClick));
 			menu.showAsDropDown(v);
 		}
 	}
@@ -1212,15 +1212,6 @@ public class ComposeFragment extends MastodonToolbarFragment implements ComposeE
 				case DIRECT -> R.string.visibility_private;
 			});
 		}
-		Drawable icon=getResources().getDrawable(switch(statusVisibility){
-			case PUBLIC -> R.drawable.ic_public_20px;
-			case UNLISTED -> R.drawable.ic_clear_night_20px;
-			case PRIVATE -> R.drawable.ic_group_20px;
-			case DIRECT -> R.drawable.ic_alternate_email_20px;
-		}, getActivity().getTheme()).mutate();
-		icon.setBounds(0, 0, V.dp(18), V.dp(18));
-		icon.setTint(UiUtils.getThemeColor(getActivity(), R.attr.colorM3OnSurfaceVariant));
-		visibilityText.setCompoundDrawablesRelative(icon, null, null, null);
 	}
 
 	@Override
