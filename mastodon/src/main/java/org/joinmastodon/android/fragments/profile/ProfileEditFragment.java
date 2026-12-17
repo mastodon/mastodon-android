@@ -87,10 +87,10 @@ public class ProfileEditFragment extends BaseSettingsFragment<Void>{
 		useNewAPI=AccountSessionManager.get(accountID).getInstanceInfo().supportsNewProfileEditingEndpoints();
 		data.add(displayNameItem=new ListItem<>(getString(R.string.edit_profile_display_name), "", 0, this::onDisplayNameClick, null, 0, true));
 		data.add(bioItem=new ListItemWithTrailingIcon<>(getString(R.string.profile_bio), "", 0, this::onBioClick, null, 0, true));
-		data.add(customFieldsItem=new ListItemWithTrailingIcon<>("", getString(R.string.edit_profile_custom_fields_description), R.drawable.ic_arrow_right_24px, this::onCustomFieldsClick, null, 0, true));
-		data.add(featuredHashtagsItem=new ListItemWithTrailingIcon<>("", getString(R.string.edit_profile_featured_hashtags_description), R.drawable.ic_arrow_right_24px, this::onFeaturedHashtagsClick, null, 0, true));
+		data.add(customFieldsItem=new ListItemWithTrailingIcon<>("", getString(R.string.edit_profile_custom_fields_description), R.drawable.ic_phosphor_caret_right_light, this::onCustomFieldsClick, null, 0, true));
+		data.add(featuredHashtagsItem=new ListItemWithTrailingIcon<>("", getString(R.string.edit_profile_featured_hashtags_description), R.drawable.ic_phosphor_caret_right_light, this::onFeaturedHashtagsClick, null, 0, true));
 		if(useNewAPI)
-			data.add(tabSettingsItem=new ListItemWithTrailingIcon<>(getString(R.string.edit_profile_tab_settings), null, R.drawable.ic_arrow_right_24px, this::onTabSettingsClick, null, 0, true));
+			data.add(tabSettingsItem=new ListItemWithTrailingIcon<>(getString(R.string.edit_profile_tab_settings), null, R.drawable.ic_phosphor_caret_right_light, this::onTabSettingsClick, null, 0, true));
 		account=AccountSessionManager.get(accountID).self;
 		loadData();
 		setRefreshEnabled(false);
@@ -304,7 +304,7 @@ public class ProfileEditFragment extends BaseSettingsFragment<Void>{
 		item.setIcon(icon);
 
 		item=menu.getMenu().add(0, 1, 0, UiUtils.makeColoredString(getString(R.string.remove), UiUtils.getThemeColor(getActivity(), R.attr.colorM3Error)));
-		icon=getResources().getDrawable(R.drawable.ic_delete_20px, getActivity().getTheme()).mutate();
+		icon=getResources().getDrawable(R.drawable.ic_phosphor_trash_light, getActivity().getTheme()).mutate();
 		icon.setTint(UiUtils.getThemeColor(getActivity(), R.attr.colorM3Error));
 		item.setIcon(icon);
 	}
@@ -316,7 +316,7 @@ public class ProfileEditFragment extends BaseSettingsFragment<Void>{
 		if(TextUtils.isEmpty(profile.note)){
 			bioItem.subtitle=null;
 			bioItem.title=getString(R.string.edit_profile_add_bio);
-			bioItem.iconRes=R.drawable.ic_add_24px;
+			bioItem.iconRes=R.drawable.ic_phosphor_plus_light;
 		}else{
 			bioItem.subtitle=HtmlParser.strip(profile.note, true);
 			bioItem.title=getString(R.string.profile_bio);

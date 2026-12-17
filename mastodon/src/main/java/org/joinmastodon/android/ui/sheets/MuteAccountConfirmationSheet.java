@@ -14,11 +14,11 @@ public class MuteAccountConfirmationSheet extends AccountRestrictionConfirmation
 		titleView.setText(R.string.mute_user_confirm_title);
 		confirmBtn.setText(R.string.do_mute);
 		secondaryBtn.setVisibility(View.GONE);
-		icon.setImageResource(R.drawable.ic_volume_off_24px);
+		icon.setImageResource(R.drawable.ic_phosphor_speaker_simple_x_light);
 		subtitleView.setText(user.getDisplayUsername());
 		addRow(R.drawable.ic_campaign_24px, R.string.user_wont_know_muted);
-		addRow(R.drawable.ic_visibility_off_24px, R.string.user_can_still_see_your_posts);
-		addRow(R.drawable.ic_alternate_email_24px, R.string.you_wont_see_user_mentions);
-		addRow(R.drawable.ic_reply_24px, R.string.user_can_mention_and_follow_you);
+		addRow(R.drawable.ic_phosphor_eye_slash_light, R.string.user_can_still_see_your_posts);
+		addRow(R.drawable.ic_phosphor_at_light, R.string.you_wont_see_user_mentions);
+		addRow(R.drawable.ic_phosphor_chat_circle_light, R.string.user_can_mention_and_follow_you);
 	}
 }

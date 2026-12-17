@@ -158,7 +158,7 @@ public class AccountViewHolder extends BindableViewHolder<AccountViewModel> impl
 				verifiedLink.setText(R.string.no_verified_link);
 			else
 				verifiedLink.setText(item.verifiedLink);
-			verifiedLink.setCompoundDrawablesRelativeWithIntrinsicBounds(hasVerifiedLink ? R.drawable.ic_check_small_16px : R.drawable.ic_help_16px, 0, 0, 0);
+			verifiedLink.setCompoundDrawablesRelativeWithIntrinsicBounds(hasVerifiedLink ? R.drawable.ic_phosphor_check_light_16px : R.drawable.ic_phosphor_question_light_16px, 0, 0, 0);
 			int tintColor=UiUtils.getThemeColor(fragment.getActivity(), hasVerifiedLink ? R.attr.colorM3Primary : R.attr.colorM3Secondary);
 			verifiedLink.setTextColor(tintColor);
 			verifiedLink.setCompoundDrawableTintList(ColorStateList.valueOf(tintColor));

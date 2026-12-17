@@ -50,7 +50,7 @@
 					android:layout_marginStart="16dp"
 					android:layout_marginTop="12dp"
 					android:backgroundTint="?colorM3OnSurfaceVariant"
-					android:background="@drawable/ic_cake_24px"/>
+					android:background="@drawable/ic_phosphor_cake_light"/>
 				
 				<View
 					android:id="@+id/bdate_calendar_icon"
@@ -95,7 +95,7 @@
 					android:layout_marginStart="16dp"
 					android:layout_marginTop="12dp"
 					android:backgroundTint="?colorM3OnSurfaceVariant"
-					android:background="@drawable/ic_outline_person_24"/>
+					android:background="@drawable/ic_phosphor_user_light"/>
 
 			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
 
@@ -186,7 +186,7 @@
 					android:layout_marginStart="16dp"
 					android:layout_marginTop="12dp"
 					android:backgroundTint="?colorM3OnSurfaceVariant"
-					android:background="@drawable/ic_outline_email_24"/>
+					android:background="@drawable/ic_phosphor_envelope_simple_light"/>
 
 			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
 
@@ -222,7 +222,7 @@
 					android:layout_marginStart="16dp"
 					android:layout_marginTop="12dp"
 					android:backgroundTint="?colorM3OnSurfaceVariant"
-					android:background="@drawable/ic_outline_password_24"/>
+					android:background="@drawable/ic_phosphor_password_light"/>
 
 			</org.joinmastodon.android.ui.views.FloatingHintEditTextLayout>
 

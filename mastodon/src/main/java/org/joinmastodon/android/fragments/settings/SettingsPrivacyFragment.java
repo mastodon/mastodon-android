@@ -21,8 +21,8 @@ public class SettingsPrivacyFragment extends BaseSettingsFragment<Void>{
 		if(self.source==null)
 			self.source=new Source();
 		onDataLoaded(List.of(
-			discoverableItem=new CheckableListItem<>(R.string.settings_discoverable, 0, CheckableListItem.Style.SWITCH, self.discoverable, R.drawable.ic_thumbs_up_down_24px, this::toggleCheckableItem),
-			indexableItem=new CheckableListItem<>(R.string.settings_indexable, 0, CheckableListItem.Style.SWITCH, self.source.indexable!=null ? self.source.indexable : true, R.drawable.ic_search_24px, this::toggleCheckableItem)
+			discoverableItem=new CheckableListItem<>(R.string.settings_discoverable, 0, CheckableListItem.Style.SWITCH, self.discoverable, R.drawable.ic_phosphor_compass_light, this::toggleCheckableItem),
+			indexableItem=new CheckableListItem<>(R.string.settings_indexable, 0, CheckableListItem.Style.SWITCH, self.source.indexable!=null ? self.source.indexable : true, R.drawable.ic_phosphor_magnifying_glass_light, this::toggleCheckableItem)
 		));
 		if(self.source.indexable==null)
 			indexableItem.isEnabled=false;

@@ -40,7 +40,7 @@
 		android:layout_alignEnd="@id/cover"
 		android:layout_alignTop="@id/cover"
 		android:layout_margin="8dp"
-		android:foreground="@drawable/ic_photo_camera_20px"
+		android:foreground="@drawable/ic_phosphor_camera_light_20px"
 		android:foregroundGravity="center"
 		android:foregroundTint="?colorM3OnSurface"
 		android:background="@drawable/bg_m3_surface1"/>
@@ -53,7 +53,7 @@
 		android:layout_alignBottom="@id/avatar_border"
 		android:layout_marginEnd="-6dp"
 		android:layout_marginBottom="-6dp"
-		android:foreground="@drawable/ic_photo_camera_20px"
+		android:foreground="@drawable/ic_phosphor_camera_light_20px"
 		android:foregroundGravity="center"
 		android:foregroundTint="?colorM3OnSurface"
 		android:background="@drawable/bg_m3_surface1"/>

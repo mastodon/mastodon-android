@@ -62,7 +62,7 @@ public class AddAccountToListsFragment extends BaseSettingsFragment<FollowList>{
 						Set<String> lists=result.stream().map(l->l.id).collect(Collectors.toSet());
 						onDataLoaded(allLists.stream()
 								.map(l->new CheckableListItem<>(l.title, null, CheckableListItem.Style.CHECKBOX, lists.contains(l.id),
-										R.drawable.ic_list_alt_24px, AddAccountToListsFragment.this::onItemClick, l))
+										R.drawable.ic_phosphor_stack_light, AddAccountToListsFragment.this::onItemClick, l))
 								.collect(Collectors.toList()), false);
 					}
 				})

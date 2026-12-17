@@ -50,20 +50,20 @@ public class SettingsAccountFragment extends BaseSettingsFragment<Void>{
 		items.add(new SectionHeaderListItem(R.string.account_settings));
 
 		items.add(new ListItem<>(R.string.settings_privacy, 0, R.drawable.ic_privacy_tip_24px, this::onPrivacyClick));
-		items.add(new ListItem<>(R.string.settings_filters, 0, R.drawable.ic_filter_alt_24px, this::onFiltersClick));
-		items.add(new ListItem<>(R.string.settings_notifications, 0, R.drawable.ic_notifications_24px, this::onNotificationsClick));
-		items.add(new ListItem<>(R.string.settings_posting_defaults, 0, R.drawable.ic_edit_square_24px, this::onPostingDefaultsClick));
+		items.add(new ListItem<>(R.string.settings_filters, 0, R.drawable.ic_phosphor_sliders_horizontal_light, this::onFiltersClick));
+		items.add(new ListItem<>(R.string.settings_notifications, 0, R.drawable.ic_phosphor_bell_light, this::onNotificationsClick));
+		items.add(new ListItem<>(R.string.settings_posting_defaults, 0, R.drawable.ic_phosphor_pencil_simple_light, this::onPostingDefaultsClick));
 
 		items.add(new SectionHeaderListItem(account.domain));
-		items.add(new ListItem<>(getString(R.string.settings_about_this_server), getString(R.string.settings_server_explanation), R.drawable.ic_dns_24px, this::onServerClick));
+		items.add(new ListItem<>(getString(R.string.settings_about_this_server), getString(R.string.settings_server_explanation), R.drawable.ic_phosphor_info_light, this::onServerClick));
 		if(account.isEligibleForDonations()){
-			items.add(new ListItem<>(R.string.settings_donate, 0, R.drawable.ic_volunteer_activism_24px, this::onDonateClick));
+			items.add(new ListItem<>(R.string.settings_donate, 0, R.drawable.ic_phosphor_hand_heart_light, this::onDonateClick));
 		}
 
 		items.add(new SectionHeaderListItem(R.string.manage_account));
-		items.add(new ListItem<>(R.string.switch_to_this_account, 0, R.drawable.ic_switch_account_24px, AccountSessionManager.getInstance().getLastActiveAccountID().equals(accountID) ? null : this::onSwitchAccountClick));
-		items.add(new ListItem<>(R.string.delete_account, 0, R.drawable.ic_delete_forever_24px, this::onDeleteAccountClick, R.attr.colorM3Error, false));
-		items.add(new ListItem<>(R.string.log_out, 0, R.drawable.ic_logout_24px, this::onLogOutClick, R.attr.colorM3Error, false));
+		items.add(new ListItem<>(R.string.switch_to_this_account, 0, R.drawable.ic_phosphor_user_switch_light, AccountSessionManager.getInstance().getLastActiveAccountID().equals(accountID) ? null : this::onSwitchAccountClick));
+		items.add(new ListItem<>(R.string.delete_account, 0, R.drawable.ic_phosphor_trash_light, this::onDeleteAccountClick, R.attr.colorM3Error, false));
+		items.add(new ListItem<>(R.string.log_out, 0, R.drawable.ic_phosphor_sign_out_light, this::onLogOutClick, R.attr.colorM3Error, false));
 
 		onDataLoaded(items);
 	}

@@ -34,7 +34,7 @@ public class CheckIconSelectableTextView extends TextView{
 		if(currentlySelected==isSelected())
 			return;
 		currentlySelected=isSelected();
-		Drawable start=currentlySelected ? getResources().getDrawable(R.drawable.ic_baseline_check_18, getContext().getTheme()).mutate() : null;
+		Drawable start=currentlySelected ? getResources().getDrawable(R.drawable.ic_phosphor_check_light_18px, getContext().getTheme()).mutate() : null;
 		if(start!=null)
 			start.setTintList(getTextColors());
 		Drawable end=getCompoundDrawablesRelative()[2];

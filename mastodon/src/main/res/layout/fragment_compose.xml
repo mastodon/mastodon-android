@@ -207,7 +207,7 @@
 								android:layout_height="40dp"
 								android:layout_marginStart="4dp"
 								android:layout_marginEnd="20dp"
-								android:src="@drawable/ic_add_24px"
+								android:src="@drawable/ic_phosphor_plus_light"
 								android:tint="@color/button_text_m3_tonal"
 								android:background="@drawable/bg_button_m3_tonal"
 								android:contentDescription="@string/add_poll_option"/>
@@ -218,7 +218,7 @@
 								android:layout_height="40dp"
 								android:layout_marginStart="4dp"
 								android:layout_marginEnd="20dp"
-								android:src="@drawable/ic_delete_24px"
+								android:src="@drawable/ic_phosphor_trash_light"
 								android:scaleType="center"
 								android:tint="?colorM3Error"
 								android:background="@drawable/bg_button_m3_tonal_error"
@@ -399,7 +399,7 @@
 				android:tintMode="src_in"
 				android:contentDescription="@string/add_media"
 				android:tooltipText="@string/add_media"
-				android:src="@drawable/ic_add_photo_alternate_24px"/>
+				android:src="@drawable/ic_phosphor_image_square_light"/>
 
 			<ImageButton
 				android:id="@+id/btn_poll"
@@ -451,7 +451,7 @@
 				android:tintMode="src_in"
 				android:contentDescription="@string/language"
 				android:tooltipText="@string/language"
-				android:src="@drawable/ic_language_24px"/>
+				android:src="@drawable/ic_phosphor_translate_light"/>
 
 			<Space
 				android:layout_width="0px"

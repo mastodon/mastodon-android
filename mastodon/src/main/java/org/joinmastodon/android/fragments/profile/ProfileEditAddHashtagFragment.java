@@ -50,7 +50,7 @@ public class ProfileEditAddHashtagFragment extends MastodonToolbarFragment{
 		edit.setHint(R.string.hashtag);
 		edit.setInputType(InputType.TYPE_TEXT_VARIATION_FILTER);
 		edit.addTextChangedListener(new SimpleTextWatcher(text->saveButton.setEnabled(buttonEnabled=text.length()>0)));
-		edit.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_search_24px, 0, 0, 0);
+		edit.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_phosphor_magnifying_glass_light, 0, 0, 0);
 		edit.setCompoundDrawablePadding(V.dp(16));
 		edit.setCompoundDrawableTintList(ColorStateList.valueOf(UiUtils.getThemeColor(getActivity(), R.attr.colorM3OnSurfaceVariant)));
 		editWrap.updateHint();

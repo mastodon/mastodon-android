@@ -103,7 +103,7 @@ public class SearchQueryFragment extends MastodonRecyclerFragment<SearchResultVi
 		openUrlItem=new ListItem<>(R.string.search_open_url, 0, R.drawable.ic_link_24px, this::onOpenURLClick);
 		goToHashtagItem=new ListItem<>("", null, R.drawable.ic_tag_24px, this::onGoToHashtagClick);
 		goToAccountItem=new ListItem<>("", null, R.drawable.ic_person_24px, this::onGoToAccountClick);
-		goToStatusSearchItem=new ListItem<>("", null, R.drawable.ic_search_24px, this::onGoToStatusSearchClick);
+		goToStatusSearchItem=new ListItem<>("", null, R.drawable.ic_phosphor_magnifying_glass_light, this::onGoToStatusSearchClick);
 		goToAccountSearchItem=new ListItem<>("", null, R.drawable.ic_group_24px, this::onGoToAccountSearchClick);
 		if(savedInstanceState!=null)
 			currentQuery=savedInstanceState.getString("query");
@@ -207,8 +207,8 @@ public class SearchQueryFragment extends MastodonRecyclerFragment<SearchResultVi
 		searchViewHelper.setEnterCallback(this::onSearchViewEnter);
 
 		navigationIcon=new LayerDrawable(new Drawable[]{
-				searchIcon=getToolbarContext().getResources().getDrawable(R.drawable.ic_search_24px, getToolbarContext().getTheme()).mutate(),
-				backIcon=getToolbarContext().getResources().getDrawable(me.grishka.appkit.R.drawable.ic_arrow_back, getToolbarContext().getTheme()).mutate()
+				searchIcon=getToolbarContext().getResources().getDrawable(R.drawable.ic_phosphor_magnifying_glass_light, getToolbarContext().getTheme()).mutate(),
+				backIcon=getToolbarContext().getResources().getDrawable(R.drawable.ic_phosphor_arrow_left_light, getToolbarContext().getTheme()).mutate()
 		}){
 			@Override
 			public Drawable mutate(){

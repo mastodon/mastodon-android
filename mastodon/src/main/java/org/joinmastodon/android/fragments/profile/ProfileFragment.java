@@ -1023,7 +1023,7 @@ public class ProfileFragment extends LoaderFragment implements ScrollableToTop, 
 		updateHeaderBadges();
 		if(relationship.following){
 			notificationsButton.setVisibility(View.VISIBLE);
-			notificationsButton.setImageResource(relationship.notifying ? R.drawable.ic_notifications_fill1_24px : R.drawable.ic_notifications_24px);
+			notificationsButton.setImageResource(relationship.notifying ? R.drawable.ic_phosphor_bell_fill : R.drawable.ic_phosphor_bell_light);
 			notificationsButton.setContentDescription(getString(relationship.notifying ? R.string.disable_new_post_notifications : R.string.enable_new_post_notifications, account.getDisplayUsername()));
 		}else{
 			notificationsButton.setVisibility(View.GONE);

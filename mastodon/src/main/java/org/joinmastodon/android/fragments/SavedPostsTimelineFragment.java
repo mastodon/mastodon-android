@@ -71,7 +71,7 @@ public class SavedPostsTimelineFragment extends StatusListFragment{
 		TextView text=banner.findViewById(R.id.banner_text);
 		text.setText(R.string.profile_saved_posts_explanation);
 		ImageView icon=banner.findViewById(R.id.icon);
-		icon.setImageResource(R.drawable.ic_lock_24px);
+		icon.setImageResource(R.drawable.ic_phosphor_lock_light);
 
 		// Prevents margins messing up things
 		FrameLayout bannerW=new FrameLayout(getActivity());

@@ -67,7 +67,7 @@ public class SettingsFiltersFragment extends BaseSettingsFragment<Filter>{
 		super.onViewCreated(view, savedInstanceState);
 		fab=view.findViewById(R.id.fab);
 		fab.setText(R.string.settings_add_filter);
-		fab.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_add_24px, 0, 0, 0);
+		fab.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_phosphor_plus_light, 0, 0, 0);
 		fab.setOnClickListener(v->onAddFilterClick());
 	}
 

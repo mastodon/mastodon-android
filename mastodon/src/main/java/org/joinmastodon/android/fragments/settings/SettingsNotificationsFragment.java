@@ -55,8 +55,8 @@ public class SettingsNotificationsFragment extends BaseSettingsFragment<Void>{
 		getPushSubscription();
 
 		onDataLoaded(List.of(
-				pauseItem=new CheckableListItem<>(getString(R.string.pause_all_notifications), getPauseItemSubtitle(), CheckableListItem.Style.SWITCH, false, R.drawable.ic_notifications_paused_24px, i->onPauseNotificationsClick(false)),
-				policyItem=new ListItem<>(R.string.settings_notifications_policy, 0, R.drawable.ic_group_24px, this::onNotificationsPolicyClick),
+				pauseItem=new CheckableListItem<>(getString(R.string.pause_all_notifications), getPauseItemSubtitle(), CheckableListItem.Style.SWITCH, false, R.drawable.ic_phosphor_bell_z_light, i->onPauseNotificationsClick(false)),
+				policyItem=new ListItem<>(R.string.settings_notifications_policy, 0, R.drawable.ic_phosphor_users_light, this::onNotificationsPolicyClick),
 
 				mentionsItem=new CheckableListItem<>(R.string.notification_type_mentions_and_replies, 0, CheckableListItem.Style.CHECKBOX, pushSubscription.alerts.mention, this::toggleCheckableItem),
 				boostsItem=new CheckableListItem<>(R.string.notification_type_reblog, 0, CheckableListItem.Style.CHECKBOX, pushSubscription.alerts.reblog, this::toggleCheckableItem),
@@ -273,7 +273,7 @@ public class SettingsNotificationsFragment extends BaseSettingsFragment<Void>{
 			bannerButton.setOnClickListener(v->openSystemNotificationSettings());
 		}else if(pauseTime>System.currentTimeMillis()){
 			bannerAdapter.setVisible(true);
-			bannerIcon.setImageResource(R.drawable.ic_notifications_paused_24px);
+			bannerIcon.setImageResource(R.drawable.ic_phosphor_bell_z_light);
 			bannerText.setText(getString(R.string.pause_notifications_banner, UiUtils.formatRelativeTimestampAsMinutesAgo(getActivity(), Instant.ofEpochMilli(pauseTime), false)));
 			bannerButton.setText(R.string.resume_notifications_now);
 			bannerButton.setOnClickListener(v->resumePausedNotifications());

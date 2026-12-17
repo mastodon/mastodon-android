@@ -67,19 +67,19 @@ public class SettingsMainFragment extends BaseSettingsFragment<Object>{
 		}
 
 		items.addAll(List.of(
-				new ListItem<>(R.string.settings_add_account, 0, R.drawable.ic_add_24px, this::onAddAccountClick),
+				new ListItem<>(R.string.settings_add_account, 0, R.drawable.ic_phosphor_plus_light, this::onAddAccountClick),
 
 				new SectionHeaderListItem(R.string.settings_app_settings),
-				new ListItem<>(R.string.settings_behavior, 0, R.drawable.ic_tune_24px, this::onBehaviorClick),
+				new ListItem<>(R.string.settings_behavior, 0, R.drawable.ic_phosphor_sliders_horizontal_light, this::onBehaviorClick),
 				new ListItem<>(R.string.settings_display, 0, R.drawable.ic_style_24px, this::onDisplayClick)
 
 		));
 		if(AccountSessionManager.get(accountID).isEligibleForDonations()){
-			items.add(new ListItem<>(R.string.settings_manage_donations, 0, R.drawable.ic_settings_heart_24px, this::onManageDonationClick));
+			items.add(new ListItem<>(R.string.settings_manage_donations, 0, R.drawable.ic_phosphor_coins_light, this::onManageDonationClick));
 		}
-		items.add(new ListItem<>(getString(R.string.about_app, getString(R.string.app_name)), null, R.drawable.ic_info_24px, this::onAboutClick, null));
+		items.add(new ListItem<>(getString(R.string.about_app, getString(R.string.app_name)), null, R.drawable.ic_phosphor_info_light, this::onAboutClick, null));
 		if(BuildConfig.DEBUG || GlobalUserPreferences.showDebugSettings){
-			items.add(new ListItem<>("Debug settings", null, R.drawable.ic_bug_report_24px, i->Nav.go(getActivity(), SettingsDebugFragment.class, makeFragmentArgs()), null));
+			items.add(new ListItem<>("Debug settings", null, R.drawable.ic_phosphor_bug_light, i->Nav.go(getActivity(), SettingsDebugFragment.class, makeFragmentArgs()), null));
 		}
 
 		//noinspection unchecked

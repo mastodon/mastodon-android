@@ -1345,7 +1345,7 @@ public class UiUtils{
 		Instance instance=AccountSessionManager.get(accountID).getInstanceInfo();
 		if(instance.supportsQuotePostAuthoring()){
 			ListItemsSheet sheet=new ListItemsSheet(activity);
-			sheet.add(new ListItem<>(status.reblogged ? R.string.undo_reblog : R.string.button_reblog, 0, R.drawable.ic_repeat_24px, o->{
+			sheet.add(new ListItem<>(status.reblogged ? R.string.undo_reblog : R.string.button_reblog, 0, R.drawable.ic_phosphor_arrows_clockwise_light, o->{
 				doBoost.run();
 				sheet.dismiss();
 			}));
@@ -1356,7 +1356,7 @@ public class UiUtils{
 			}else{
 				sheet.add(new ListItem<>(status.quoteApproval.currentUser==QuoteApproval.CurrentUserPolicy.MANUAL ? R.string.create_quote_manual_approval : R.string.create_quote,
 						status.quoteApproval.currentUser==QuoteApproval.CurrentUserPolicy.MANUAL ? R.string.create_quote_manual_approval_subtitle : 0,
-						R.drawable.ic_format_quote_fill1_24px, o->{
+						R.drawable.ic_phosphor_quotes_light, o->{
 					sheet.dismiss();
 					if(onDismissOverlays!=null)
 						onDismissOverlays.run();

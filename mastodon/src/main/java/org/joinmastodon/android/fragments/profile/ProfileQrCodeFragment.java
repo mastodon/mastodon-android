@@ -267,7 +267,7 @@ public class ProfileQrCodeFragment extends AppKitFragment{
 		if(GmsClient.isGooglePlayServicesAvailable(getActivity())){
 			MenuItem item=menu.add(0, 0, 0, R.string.scan_qr_code);
 			item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-			item.setIcon(R.drawable.ic_qr_code_scanner_24px);
+			item.setIcon(R.drawable.ic_phosphor_qr_code_light);
 		}
 	}
 
@@ -298,7 +298,7 @@ public class ProfileQrCodeFragment extends AppKitFragment{
 
 	@Override
 	protected int getNavigationIconDrawableResource(){
-		return R.drawable.ic_baseline_close_24;
+		return R.drawable.ic_phosphor_x_light;
 	}
 
 	@Override

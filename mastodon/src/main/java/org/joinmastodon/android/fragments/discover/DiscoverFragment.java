@@ -183,7 +183,7 @@ public class DiscoverFragment extends AppKitFragment implements ScrollableToTop{
 		searchBack.setImportantForAccessibility(searchActive ? View.IMPORTANT_FOR_ACCESSIBILITY_YES : View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 		searchBack.setOnClickListener(v->exitSearch());
 		if(searchActive){
-			searchBack.setImageResource(me.grishka.appkit.R.drawable.ic_arrow_back);
+			searchBack.setImageResource(R.drawable.ic_phosphor_arrow_left_light);
 			pager.setVisibility(View.GONE);
 			tabLayout.setVisibility(View.GONE);
 			searchTabLayout.setVisibility(View.VISIBLE);
@@ -265,7 +265,7 @@ public class DiscoverFragment extends AppKitFragment implements ScrollableToTop{
 			tabLayout.setVisibility(View.GONE);
 			searchTabLayout.setVisibility(View.VISIBLE);
 			searchView.setVisibility(View.VISIBLE);
-			searchBack.setImageResource(me.grishka.appkit.R.drawable.ic_arrow_back);
+			searchBack.setImageResource(R.drawable.ic_phosphor_arrow_left_light);
 			searchBack.setEnabled(true);
 			searchBack.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
 			addBackCallback(searchExitCallback);
@@ -281,7 +281,7 @@ public class DiscoverFragment extends AppKitFragment implements ScrollableToTop{
 		searchTabLayout.setVisibility(View.GONE);
 		searchView.setVisibility(View.GONE);
 		searchText.setText(R.string.search_mastodon);
-		searchBack.setImageResource(R.drawable.ic_search_24px);
+		searchBack.setImageResource(R.drawable.ic_phosphor_magnifying_glass_light);
 		searchBack.setEnabled(false);
 		searchBack.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 		currentQuery=null;

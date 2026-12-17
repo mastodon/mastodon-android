@@ -37,7 +37,7 @@
 						android:contentDescription="@string/back"
 						android:background="@drawable/bg_round_ripple"
 						android:tint="?colorM3OnSurfaceVariant"
-						android:src="@drawable/ic_search_24px"/>
+						android:src="@drawable/ic_phosphor_magnifying_glass_light"/>
 
 					<TextView
 						android:id="@+id/search_text"
@@ -59,7 +59,7 @@
 						android:contentDescription="@string/scan_qr_code"
 						android:background="@drawable/bg_round_ripple"
 						android:tint="?colorM3OnSurfaceVariant"
-						android:src="@drawable/ic_qr_code_scanner_24px"/>
+						android:src="@drawable/ic_phosphor_qr_code_light"/>
 
 				</LinearLayout>
 			</FrameLayout>

@@ -130,9 +130,9 @@ public class ReportDoneFragment extends MastodonToolbarFragment{
 		unfollowTitle.setText(getString(R.string.unfollow_user, '@'+reportAccount.acct));
 		muteTitle.setText(getString(R.string.mute_user, '@'+reportAccount.acct));
 		blockTitle.setText(getString(R.string.block_user, '@'+reportAccount.acct));
-		setIconToButton(R.drawable.ic_person_remove_20px, unfollowTitle);
-		setIconToButton(R.drawable.ic_block_20px, blockTitle);
-		setIconToButton(R.drawable.ic_volume_off_20px, muteTitle);
+		setIconToButton(R.drawable.ic_phosphor_user_minus_light, unfollowTitle);
+		setIconToButton(R.drawable.ic_phosphor_prohibit_light, blockTitle);
+		setIconToButton(R.drawable.ic_phosphor_speaker_simple_x_light, muteTitle);
 
 		unfollowBtn.setOnClickListener(v->onUnfollowClick());
 		muteBtn.setOnClickListener(v->onMuteClick());
@@ -226,7 +226,7 @@ public class ReportDoneFragment extends MastodonToolbarFragment{
 
 	@Override
 	protected int getNavigationIconDrawableResource(){
-		return R.drawable.ic_baseline_close_24;
+		return R.drawable.ic_phosphor_x_light;
 	}
 
 	@Override

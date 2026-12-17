@@ -774,7 +774,7 @@ public class ComposeFragment extends MastodonToolbarFragment implements ComposeE
 
 	@Override
 	protected int getNavigationIconDrawableResource(){
-		return R.drawable.ic_baseline_close_24;
+		return R.drawable.ic_phosphor_x_light;
 	}
 
 	@Override

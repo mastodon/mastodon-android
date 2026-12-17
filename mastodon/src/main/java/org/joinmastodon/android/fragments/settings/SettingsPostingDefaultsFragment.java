@@ -49,10 +49,10 @@ public class SettingsPostingDefaultsFragment extends BaseSettingsFragment<Void>{
 				quotePolicy=account.preferences.postingDefaultQuotePolicy;
 		}
 		ArrayList<ListItem<Void>> items=new ArrayList<>();
-		items.add(visibilityItem=new ListItem<>(getString(R.string.default_post_visibility), getVisibilitySubtitle(), R.drawable.ic_visibility_24px, this::onVisibilityClick));
+		items.add(visibilityItem=new ListItem<>(getString(R.string.default_post_visibility), getVisibilitySubtitle(), R.drawable.ic_phosphor_eye_light, this::onVisibilityClick));
 		if(account.getInstanceInfo().supportsQuotePostAuthoring())
-			items.add(quotePolicyItem=new ListItem<>(getString(R.string.compose_quote_policy), getQuotePolicySubtitle(), R.drawable.ic_format_quote_fill1_24px, this::onQuotePolicyClick));
-		items.add(languageItem=new ListItem<>(getString(R.string.default_post_language), postLanguage!=null ? postLanguage.getDisplayName(Locale.getDefault()) : null, R.drawable.ic_language_24px, this::onDefaultLanguageClick));
+			items.add(quotePolicyItem=new ListItem<>(getString(R.string.compose_quote_policy), getQuotePolicySubtitle(), R.drawable.ic_phosphor_quotes_light, this::onQuotePolicyClick));
+		items.add(languageItem=new ListItem<>(getString(R.string.default_post_language), postLanguage!=null ? postLanguage.getDisplayName(Locale.getDefault()) : null, R.drawable.ic_phosphor_translate_light, this::onDefaultLanguageClick));
 		updateQuotePolicyItem(visibility);
 		onDataLoaded(items);
 	}
@@ -88,7 +88,7 @@ public class SettingsPostingDefaultsFragment extends BaseSettingsFragment<Void>{
 		banner.findViewById(R.id.button2).setVisibility(View.GONE);
 		banner.findViewById(R.id.title).setVisibility(View.GONE);
 		bannerText.setText(R.string.settings_posting_defaults_explanation);
-		bannerIcon.setImageResource(R.drawable.ic_info_24px);
+		bannerIcon.setImageResource(R.drawable.ic_phosphor_info_light);
 
 		MergeRecyclerAdapter mergeAdapter=new MergeRecyclerAdapter();
 		mergeAdapter.addAdapter(bannerAdapter);
