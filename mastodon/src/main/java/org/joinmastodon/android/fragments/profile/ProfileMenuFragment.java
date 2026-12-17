@@ -1,5 +1,6 @@
 package org.joinmastodon.android.fragments.profile;
 
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -25,6 +26,7 @@ import org.joinmastodon.android.fragments.settings.SettingsMainFragment;
 import org.joinmastodon.android.model.Account;
 import org.joinmastodon.android.model.viewmodel.ListItem;
 import org.joinmastodon.android.model.viewmodel.SettingsAccountListItem;
+import org.joinmastodon.android.ui.HorizontalPaddingItemDecoration;
 import org.joinmastodon.android.ui.M3AlertDialogBuilder;
 import org.joinmastodon.android.ui.utils.UiUtils;
 import org.joinmastodon.android.updater.GithubSelfUpdater;
@@ -32,6 +34,8 @@ import org.parceler.Parcels;
 
 import java.util.List;
 
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
 import me.grishka.appkit.Nav;
 import me.grishka.appkit.imageloader.requests.ImageLoaderRequest;
 import me.grishka.appkit.imageloader.requests.UrlImageLoaderRequest;
@@ -112,6 +116,7 @@ public class ProfileMenuFragment extends BaseSettingsFragment<AccountSession>{
 	public void onViewCreated(View view, Bundle savedInstanceState){
 		super.onViewCreated(view, savedInstanceState);
 		list.setPadding(list.getPaddingLeft(), V.dp(16), list.getPaddingRight(), list.getPaddingBottom());
+		list.addItemDecoration(new HorizontalPaddingItemDecoration(12));
 	}
 
 	private void updateUpdateState(GithubSelfUpdater.UpdateState state){

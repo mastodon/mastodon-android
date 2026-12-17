@@ -47,6 +47,7 @@ import org.joinmastodon.android.model.viewmodel.ListItem;
 import org.joinmastodon.android.model.viewmodel.SectionHeaderListItem;
 import org.joinmastodon.android.ui.BetterItemAnimator;
 import org.joinmastodon.android.ui.DividerItemDecoration;
+import org.joinmastodon.android.ui.HorizontalPaddingItemDecoration;
 import org.joinmastodon.android.ui.OutlineProviders;
 import org.joinmastodon.android.ui.adapters.GenericListItemsAdapter;
 import org.joinmastodon.android.ui.sheets.AccountSwitcherSheet;
@@ -243,7 +244,8 @@ public class HomeFragment extends AppKitFragment implements AssistContentProvide
 		menuList.setAdapter(menuAdapter);
 		menuList.setPadding(0, V.dp(12), 0, V.dp(12));
 		menuList.setClipToPadding(false);
-		menuList.addItemDecoration(new DividerItemDecoration(getActivity(), R.attr.colorM3OutlineVariant, 1, 28, 28, vh->vh instanceof ListItemViewHolder<?> ivh && ivh.getItem().dividerAfter));
+		menuList.addItemDecoration(new DividerItemDecoration(getActivity(), R.attr.colorM3OutlineVariant, 1, 16, 16, vh->vh instanceof ListItemViewHolder<?> ivh && ivh.getItem().dividerAfter));
+		menuList.addItemDecoration(new HorizontalPaddingItemDecoration(12));
 		menuList.setItemAnimator(new BetterItemAnimator());
 
 		View divider=new View(getActivity());
