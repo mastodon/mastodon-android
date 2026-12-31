@@ -119,6 +119,22 @@ public class SplashFragment extends AppKitFragment{
 		return contentView;
 	}
 
+	@Override
+	public void onDestroyView(){
+		dismissInstanceLoadingProgress();
+		super.onDestroyView();
+	}
+
+	private void dismissInstanceLoadingProgress(){
+		if(instanceLoadingProgress!=null){
+			try{
+				if(instanceLoadingProgress.isShowing())
+					instanceLoadingProgress.dismiss();
+			}catch(IllegalArgumentException ignored){}
+			instanceLoadingProgress=null;
+		}
+	}
+
 	private void onButtonClick(View v){
 		Bundle extras=new Bundle();
 		boolean isSignup=v.getId()==R.id.btn_get_started;
@@ -128,8 +144,9 @@ public class SplashFragment extends AppKitFragment{
 	}
 
 	private void onJoinDefaultServerClick(View v){
-		if(loadingDefaultServer)
+		if(loadingDefaultServer || getActivity()==null)
 			return;
+		dismissInstanceLoadingProgress();
 		instanceLoadingProgress=new ProgressDialog(getActivity());
 		instanceLoadingProgress.setCancelable(false);
 		instanceLoadingProgress.setMessage(getString(R.string.loading_instance));
@@ -147,9 +164,7 @@ public class SplashFragment extends AppKitFragment{
 						public void onError(ErrorResponse error){
 							if(getActivity()==null)
 								return;
-							if(instanceLoadingProgress!=null)
-								instanceLoadingProgress.dismiss();
-							instanceLoadingProgress=null;
+							dismissInstanceLoadingProgress();
 							if(error instanceof MastodonErrorResponse mer){
 								switch(mer.httpStatus){
 									case 401 -> new M3AlertDialogBuilder(getActivity())
@@ -179,9 +194,7 @@ public class SplashFragment extends AppKitFragment{
 					public void onSuccess(Instance result){
 						if(getActivity()==null)
 							return;
-						if(instanceLoadingProgress!=null)
-							instanceLoadingProgress.dismiss();
-						instanceLoadingProgress=null;
+						dismissInstanceLoadingProgress();
 						if(!result.areRegistrationsOpen() && TextUtils.isEmpty(inviteCode)){
 							new M3AlertDialogBuilder(getActivity())
 									.setTitle(R.string.error)
@@ -201,9 +214,7 @@ public class SplashFragment extends AppKitFragment{
 					public void onError(ErrorResponse error){
 						if(getActivity()==null)
 							return;
-						if(instanceLoadingProgress!=null)
-							instanceLoadingProgress.dismiss();
-						instanceLoadingProgress=null;
+						dismissInstanceLoadingProgress();
 						error.showToast(getActivity());
 					}
 				});
